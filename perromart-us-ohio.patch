@@ -1,0 +1,392 @@
+diff --git a/app/(store)/about/page.tsx b/app/(store)/about/page.tsx
+index 6382bf7..ca01da8 100644
+--- a/app/(store)/about/page.tsx
++++ b/app/(store)/about/page.tsx
+@@ -24,7 +24,7 @@ export default function AboutPage() {
+         </div>
+         <div className="flex flex-col gap-5 leading-relaxed text-muted-foreground">
+           <p className="text-pretty">
+-            PerroMart began with a simple idea: finding a puppy and caring for a dog should feel calm, considered and personal.
++            Our main store is in Ohio. PerroMart began with a simple idea: finding a puppy and caring for a dog should feel calm, considered and personal.
+           </p>
+           <p className="text-pretty">
+             Alongside our puppies, we keep a short, carefully chosen range of food, grooming tools, beds and everyday essentials — the
+diff --git a/app/(store)/products/[slug]/page.tsx b/app/(store)/products/[slug]/page.tsx
+index 7ea3cec..2dca16a 100644
+--- a/app/(store)/products/[slug]/page.tsx
++++ b/app/(store)/products/[slug]/page.tsx
+@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug:
+               <AccordionItem value="delivery">
+                 <AccordionTrigger className="font-serif text-xl">Delivery & returns</AccordionTrigger>
+                 <AccordionContent className="text-sm leading-relaxed text-foreground/85">
+-                  {shippingConfig.freeStandardThreshold !== null && `Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}. `}
++                  {shippingConfig.freeStandardThreshold !== null && `Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}. `}
+                   See{' '}
+                   <Link href="/policies/delivery" className="underline underline-offset-2">
+                     delivery information
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 6be8f98..b8c6c6c 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -32,7 +32,7 @@ export const viewport: Viewport = {
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return (
+-    <html lang="en-GB" className={`${cormorant.variable} ${dmSans.variable} bg-background`}>
++    <html lang="en-US" className={`${cormorant.variable} ${dmSans.variable} bg-background`}>
+       <body className="font-sans antialiased">
+         <StoreProvider>
+           {children}
+diff --git a/components/cart/cart-view.tsx b/components/cart/cart-view.tsx
+index 98d0679..5135f4d 100644
+--- a/components/cart/cart-view.tsx
++++ b/components/cart/cart-view.tsx
+@@ -57,7 +57,7 @@ export function CartView() {
+     )
+ 
+   return (
+-    <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
++    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+       <ul className="flex flex-col divide-y divide-border border-y border-border">
+         {lines.map(({ product, variant, item, lineTotal }) => {
+           const max = Math.min(MAX_QUANTITY_PER_LINE, variant.stock)
+@@ -66,7 +66,7 @@ export function CartView() {
+               <Link href={`/products/${product.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-md bg-muted md:size-32">
+                 <Image src={product.images[0] || '/placeholder.svg'} alt={product.name} fill sizes="128px" className="object-cover" />
+               </Link>
+-              <div className="flex flex-1 flex-col justify-between gap-3">
++              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+                 <div className="flex justify-between gap-4">
+                   <div>
+                     <h3 className="font-serif text-xl">
+@@ -82,7 +82,7 @@ export function CartView() {
+                   </div>
+                   <p className="text-sm font-medium">{formatPrice(lineTotal)}</p>
+                 </div>
+-                <div className="flex items-center justify-between gap-4">
++                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                   <div className="flex h-10 items-center rounded-md border border-input">
+                     <button type="button" aria-label={`Decrease quantity of ${product.name}`} disabled={item.quantity <= 1} onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)} className="inline-flex size-10 items-center justify-center disabled:opacity-40">
+                       <Minus className="size-3.5" />
+diff --git a/components/cart/checkout-form.tsx b/components/cart/checkout-form.tsx
+index bb5e214..a45e593 100644
+--- a/components/cart/checkout-form.tsx
++++ b/components/cart/checkout-form.tsx
+@@ -77,7 +77,7 @@ export function CheckoutForm() {
+           lastName: v('lastName'),
+           email: v('email'),
+           phone: v('phone'),
+-          address: { line1: v('line1'), line2: v('line2'), city: v('city'), postcode: v('postcode'), country: 'United Kingdom' },
++          address: { line1: v('line1'), line2: v('line2'), city: v('city'), state: v('state'), postcode: v('postcode'), country: 'United States' },
+           deliveryMethod: delivery,
+           paymentMethod: payment,
+           items: lines.map((l) => l.item),
+@@ -97,10 +97,11 @@ export function CheckoutForm() {
+           <TextField label="Address line 1" name="line1" autoComplete="address-line1" required error={errors['address.line1']} />
+           <TextField label="Address line 2 (optional)" name="line2" autoComplete="address-line2" error={errors['address.line2']} />
+           <div className="grid gap-5 sm:grid-cols-2">
+-            <TextField label="Town or city" name="city" autoComplete="address-level2" required error={errors['address.city']} />
+-            <TextField label="Postcode" name="postcode" autoComplete="postal-code" required error={errors['address.postcode']} />
++            <TextField label="City" name="city" autoComplete="address-level2" required error={errors['address.city']} />
++            <TextField label="State (e.g. OH)" name="state" autoComplete="address-level1" required error={errors['address.state']} />
++            <TextField label="ZIP code" name="postcode" autoComplete="postal-code" required error={errors['address.postcode']} />
+           </div>
+-          <p className="text-sm text-muted-foreground">We currently deliver within the United Kingdom.</p>
++          <p className="text-sm text-muted-foreground">We currently deliver within the United States.</p>
+         </Step>
+         <Step n={3} title="Delivery method">
+           <div className="flex flex-col gap-3">
+diff --git a/components/forms/newsletter-form.tsx b/components/forms/newsletter-form.tsx
+index c608579..e5ffee4 100644
+--- a/components/forms/newsletter-form.tsx
++++ b/components/forms/newsletter-form.tsx
+@@ -32,7 +32,7 @@ export function NewsletterForm({ idPrefix }: { idPrefix: string }) {
+           placeholder="Your email address"
+           aria-invalid={Boolean(errors.email) || undefined}
+           aria-describedby={errors.email ? `${id}-error` : undefined}
+-          className="h-11 flex-1 rounded-md border border-input bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 aria-invalid:border-destructive"
++          className="min-w-0 h-11 flex-1 rounded-md border border-input bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 aria-invalid:border-destructive"
+         />
+         <button
+           type="submit"
+diff --git a/components/home/home-sections.tsx b/components/home/home-sections.tsx
+index 0fd9e29..3d952b4 100644
+--- a/components/home/home-sections.tsx
++++ b/components/home/home-sections.tsx
+@@ -159,8 +159,8 @@ const promises = [
+     title: 'Careful delivery',
+     body:
+       shippingConfig.freeStandardThreshold !== null
+-        ? `Packed with care and delivered across the UK, with free standard delivery on orders over £${shippingConfig.freeStandardThreshold}.`
+-        : 'Packed with care and delivered across the UK.',
++        ? `Packed with care and delivered across the USA, with free standard delivery on orders over $${shippingConfig.freeStandardThreshold}.`
++        : 'Packed with care and delivered across the USA.',
+   },
+ ]
+ 
+diff --git a/components/layout/site-footer.tsx b/components/layout/site-footer.tsx
+index 9281660..faae030 100644
+--- a/components/layout/site-footer.tsx
++++ b/components/layout/site-footer.tsx
+@@ -12,7 +12,7 @@ const columns = [
+ export function SiteFooter() {
+   return (
+     <footer className="border-t border-border bg-card">
+-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-8 lg:grid-cols-[1.2fr_2fr]">
++      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-12 px-4 py-16 md:px-8 lg:grid-cols-[1.2fr_2fr]">
+         <div className="flex flex-col gap-6">
+           <div className="flex flex-col leading-none">
+             <span className="font-serif text-3xl font-semibold">PerroMart</span>
+@@ -45,7 +45,7 @@ export function SiteFooter() {
+       <div className="border-t border-border">
+         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
+           <address className="not-italic">
+-            {siteConfig.contact.email} · {siteConfig.contact.phone}
++            {siteConfig.contact.address} · {siteConfig.contact.email} · {siteConfig.contact.phone}
+           </address>
+           <ul className="flex flex-wrap gap-4" aria-label="Social media">
+             {siteConfig.social.map((s) => (
+diff --git a/components/layout/site-header.tsx b/components/layout/site-header.tsx
+index 88d3197..a37d831 100644
+--- a/components/layout/site-header.tsx
++++ b/components/layout/site-header.tsx
+@@ -66,24 +66,21 @@ export function SiteHeader() {
+             <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-md hover:bg-muted" aria-label="Open menu">
+               <Menu className="size-5" />
+             </SheetTrigger>
+-            <SheetContent side="left" className="w-full max-w-sm bg-background p-6">
++            <SheetContent side="left" className="w-full max-w-sm overflow-y-auto bg-background p-6">
+               <SheetTitle className="font-serif text-2xl">Menu</SheetTitle>
+               <SearchForm id="mobile-search" onSubmitted={() => setOpen(false)} />
+               <nav aria-label="Mobile" className="flex flex-col">
+-                {mainNav.map((item) => (
++                {[...mainNav, { label: 'Wishlist', href: '/wishlist' }].map((item) => (
+                   <Link
+                     key={item.href}
+                     href={item.href}
+                     onClick={() => setOpen(false)}
+                     aria-current={isActive(item.href) ? 'page' : undefined}
+-                    className="border-b border-border py-4 font-serif text-2xl text-foreground aria-[current=page]:text-primary"
++                    className="border-b border-border py-4 last:border-b-0 font-serif text-2xl text-foreground aria-[current=page]:text-primary"
+                   >
+                     {item.label}
+                   </Link>
+                 ))}
+-                <Link href="/wishlist" onClick={() => setOpen(false)} className="py-4 text-sm text-muted-foreground">
+-                  Wishlist
+-                </Link>
+               </nav>
+             </SheetContent>
+           </Sheet>
+diff --git a/components/products/purchase-panel.tsx b/components/products/purchase-panel.tsx
+index bb46279..8ff7c38 100644
+--- a/components/products/purchase-panel.tsx
++++ b/components/products/purchase-panel.tsx
+@@ -104,7 +104,7 @@ export function PurchasePanel({ product }: { product: Product }) {
+       </div>
+       <p className="text-xs text-muted-foreground">
+         SKU {variant.sku}
+-        {shippingConfig.freeStandardThreshold !== null && ` · Free standard UK delivery over £${shippingConfig.freeStandardThreshold}`}
++        {shippingConfig.freeStandardThreshold !== null && ` · Free standard US delivery over $${shippingConfig.freeStandardThreshold}`}
+       </p>
+     </div>
+   )
+diff --git a/components/products/shop-browser.tsx b/components/products/shop-browser.tsx
+index 44a42af..13ac5d1 100644
+--- a/components/products/shop-browser.tsx
++++ b/components/products/shop-browser.tsx
+@@ -32,7 +32,7 @@ export function ShopBrowser({ products, categories, breeds, initialCategory }: {
+   }, [products, category, breed, inStock, sort, catMap])
+ 
+   return (
+-    <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-14">
++    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+       <aside aria-label="Filters" className="flex flex-col gap-8">
+         <nav aria-label="Categories" className="flex flex-col gap-3">
+           <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Category</h2>
+diff --git a/data/admin-demo.ts b/data/admin-demo.ts
+index e7b662d..c746131 100644
+--- a/data/admin-demo.ts
++++ b/data/admin-demo.ts
+@@ -9,13 +9,13 @@ export const roles: Role[] = [
+   { id: 'role_support', name: 'customer_support', label: 'Customer Support', description: 'Views orders, customers and puppy enquiries.', permissions: ['orders:view', 'customers:view', 'enquiries:view'] },
+ ]
+ 
+-const addr = (name: string, city: string) => ({ id: `a_${name}`, fullName: name, line1: '[Demo address]', city, postcode: 'AB1 2CD', country: 'United Kingdom' })
++const addr = (name: string, city: string) => ({ id: `a_${name}`, fullName: name, line1: '[Demo address]', city, postcode: '00000', country: 'United States' })
+ 
+ export const demoCustomers: Customer[] = [
+-  { id: 'cus_1', email: 'customer.one@example.com', firstName: 'Demo', lastName: 'Customer One', status: 'active', addresses: [addr('Demo Customer One', 'Bath')], orderCount: 2, createdAt: '2026-08-02' },
+-  { id: 'cus_2', email: 'customer.two@example.com', firstName: 'Demo', lastName: 'Customer Two', status: 'active', addresses: [addr('Demo Customer Two', 'York')], orderCount: 1, createdAt: '2026-09-14' },
++  { id: 'cus_1', email: 'customer.one@example.com', firstName: 'Demo', lastName: 'Customer One', status: 'active', addresses: [addr('Demo Customer One', 'Columbus')], orderCount: 2, createdAt: '2026-08-02' },
++  { id: 'cus_2', email: 'customer.two@example.com', firstName: 'Demo', lastName: 'Customer Two', status: 'active', addresses: [addr('Demo Customer Two', 'Cleveland')], orderCount: 1, createdAt: '2026-09-14' },
+   { id: 'cus_3', email: 'customer.three@example.com', firstName: 'Demo', lastName: 'Customer Three', status: 'pending_verification', addresses: [], orderCount: 0, createdAt: '2026-12-01' },
+-  { id: 'cus_4', email: 'customer.four@example.com', firstName: 'Demo', lastName: 'Customer Four', status: 'suspended', addresses: [addr('Demo Customer Four', 'Leeds')], orderCount: 1, createdAt: '2026-06-20' },
++  { id: 'cus_4', email: 'customer.four@example.com', firstName: 'Demo', lastName: 'Customer Four', status: 'suspended', addresses: [addr('Demo Customer Four', 'Cincinnati')], orderCount: 1, createdAt: '2026-06-20' },
+ ]
+ 
+ function order(n: number, c: Customer, status: Order['status'], pay: Order['payment']['status'], items: Order['items'], date: string): Order {
+@@ -32,7 +32,7 @@ function order(n: number, c: Customer, status: Order['status'], pay: Order['paym
+     deliveryCost,
+     total: subtotal + deliveryCost,
+     status,
+-    payment: { id: `pay_${n}`, orderId: `ord_${n}`, provider: '[Payment provider]', status: pay, amount: subtotal + deliveryCost, currency: 'GBP', updatedAt: date },
++    payment: { id: `pay_${n}`, orderId: `ord_${n}`, provider: '[Payment provider]', status: pay, amount: subtotal + deliveryCost, currency: 'USD', updatedAt: date },
+     deliveryMethod: subtotal >= 50 ? 'Standard (free)' : 'Standard',
+     shippingAddress: c.addresses[0] ?? addr('Unknown', '-'),
+     createdAt: date,
+diff --git a/data/faq.ts b/data/faq.ts
+index 6afaad4..2cbc0e2 100644
+--- a/data/faq.ts
++++ b/data/faq.ts
+@@ -15,8 +15,8 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
+     items: [
+       {
+         q: 'How much is delivery?',
+-        a: `${shippingConfig.methods.map((m) => `${m.label}: ${m.price === 0 ? 'free' : `£${m.price.toFixed(2)}`}`).join('. ')}.${
+-          shippingConfig.freeStandardThreshold !== null ? ` Standard delivery is free on orders over £${shippingConfig.freeStandardThreshold}.` : ''
++        a: `${shippingConfig.methods.map((m) => `${m.label}: ${m.price === 0 ? 'free' : `$${m.price.toFixed(2)}`}`).join('. ')}.${
++          shippingConfig.freeStandardThreshold !== null ? ` Standard delivery is free on orders over $${shippingConfig.freeStandardThreshold}.` : ''
+         }`,
+       },
+       { q: 'Where do you deliver?', a: `We currently deliver within the ${shippingConfig.country}.` },
+diff --git a/data/policies.ts b/data/policies.ts
+index ee9a720..1cb0204 100644
+--- a/data/policies.ts
++++ b/data/policies.ts
+@@ -9,7 +9,7 @@ export interface Policy {
+ 
+ const freeDelivery =
+   shippingConfig.freeStandardThreshold !== null
+-    ? `Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}.`
++    ? `Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}.`
+     : 'Delivery charges are shown at checkout.'
+ 
+ export const policies: Policy[] = [
+@@ -21,7 +21,7 @@ export const policies: Policy[] = [
+       {
+         heading: 'Delivery options',
+         paragraphs: [
+-          ...shippingConfig.methods.map((m) => `${m.label} — ${m.price === 0 ? 'free' : `£${m.price.toFixed(2)}`}. ${m.description}.`),
++          ...shippingConfig.methods.map((m) => `${m.label} — ${m.price === 0 ? 'free' : `$${m.price.toFixed(2)}`}. ${m.description}.`),
+           freeDelivery,
+         ],
+       },
+@@ -56,7 +56,7 @@ export const policies: Policy[] = [
+     sections: [
+       { heading: 'What we collect', paragraphs: ['We collect the details you give us when you place an order, make an enquiry or join our newsletter — such as your name, email, phone number and delivery address.'] },
+       { heading: 'How we use it', paragraphs: ['Your information is used to fulfil orders, respond to enquiries and, if you opt in, send occasional updates. We do not sell your personal data.'] },
+-      { heading: 'Your rights', paragraphs: [`Under UK GDPR you can request access to, correction of or deletion of your data. Contact us at ${siteConfig.contact.email}.`] },
++      { heading: 'Your rights', paragraphs: [`You can request access to, correction of or deletion of your data. Contact us at ${siteConfig.contact.email}.`] },
+     ],
+   },
+   {
+@@ -65,7 +65,7 @@ export const policies: Policy[] = [
+     summary: 'The terms that apply when you use PerroMart.',
+     sections: [
+       { heading: 'About these terms', paragraphs: [`These terms apply to purchases and enquiries made through ${siteConfig.name}. By placing an order you agree to them.`] },
+-      { heading: 'Pricing and availability', paragraphs: ['Prices are shown in pounds sterling and include VAT where applicable. Products and puppies are subject to availability.'] },
++      { heading: 'Pricing and availability', paragraphs: ['Prices are shown in US dollars. Products and puppies are subject to availability.'] },
+       { heading: 'Contact', paragraphs: [`Questions about these terms can be sent to ${siteConfig.contact.email}.`] },
+     ],
+   },
+diff --git a/data/site.ts b/data/site.ts
+index 0062f10..a46086b 100644
+--- a/data/site.ts
++++ b/data/site.ts
+@@ -3,14 +3,14 @@ export const siteConfig = {
+   shortName: 'PerroMart',
+   tagline: 'The premium dog boutique & puppy marketplace',
+   description:
+-    'PerroMart is a premium dog boutique: meet Cavalier King Charles Spaniel and Shih Tzu puppies, and shop carefully selected food, grooming, comfort and everyday essentials.',
++    'PerroMart is a premium dog boutique in Ohio: meet Cavalier King Charles Spaniel and Shih Tzu puppies, and shop carefully selected food, grooming, comfort and everyday essentials.',
+   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pawmarket-xi.vercel.app',
+-  currency: 'GBP',
+-  locale: 'en-GB',
++  currency: 'USD',
++  locale: 'en-US',
+   contact: {
+     email: '[Business email to be confirmed]',
+     phone: '[Business phone to be confirmed]',
+-    address: '[Registered business address to be confirmed]',
++    address: 'Ohio, United States',
+     hours: '[Opening hours to be confirmed]',
+   },
+   social: [
+@@ -25,18 +25,18 @@ export const siteConfig = {
+  * business confirms its delivery policy; the backend must recalculate on order creation.
+  */
+ export const shippingConfig = {
+-  country: 'United Kingdom',
++  country: 'United States',
+   /** Set to null to disable complimentary delivery messaging entirely. */
+   freeStandardThreshold: 50 as number | null,
+   methods: [
+     { id: 'standard', label: 'Standard delivery', description: 'Estimated 3–5 working days', price: 4.95 },
+     { id: 'express', label: 'Express delivery', description: 'Estimated 1–2 working days', price: 8.95 },
+-    { id: 'collect', label: 'Click & collect', description: 'Collection details confirmed by email', price: 0 },
++    { id: 'collect', label: 'Click & collect', description: 'Collect from our Ohio store; details confirmed by email', price: 0 },
+   ],
+ } as const
+ 
+ export const announcements: string[] = [
+-  ...(shippingConfig.freeStandardThreshold !== null ? [`Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}`] : []),
++  ...(shippingConfig.freeStandardThreshold !== null ? [`Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}`] : []),
+   'Cavalier King Charles Spaniel & Shih Tzu puppies — enquire today',
+   'Every puppy enquiry is answered personally',
+ ]
+diff --git a/lib/format.ts b/lib/format.ts
+index f237a29..2a2c559 100644
+--- a/lib/format.ts
++++ b/lib/format.ts
+@@ -1,13 +1,13 @@
+ import type { PuppyStatus } from '@/types'
+ 
+-const currency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
++const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+ 
+ export function formatPrice(value: number) {
+   return currency.format(value)
+ }
+ 
+ export function formatDate(iso: string) {
+-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
++  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
+ }
+ 
+ export function ageInWeeks(dateOfBirth: string, now: Date = new Date()) {
+diff --git a/schemas/index.ts b/schemas/index.ts
+index 089091d..12e96c8 100644
+--- a/schemas/index.ts
++++ b/schemas/index.ts
+@@ -46,13 +46,10 @@ export const addressSchema = z.object({
+   fullName: name,
+   line1: z.string().trim().min(3, 'Please enter your address').max(120),
+   line2: z.string().trim().max(120).optional().or(z.literal('')),
+-  city: z.string().trim().min(2, 'Please enter a town or city').max(80),
+-  postcode: z
+-    .string()
+-    .trim()
+-    .toUpperCase()
+-    .regex(/^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/, 'Please enter a valid UK postcode'),
+-  country: z.literal('United Kingdom'),
++  city: z.string().trim().min(2, 'Please enter a city').max(80),
++  state: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, 'Use the 2-letter state code'),
++  postcode: z.string().trim().regex(/^\d{5}(-\d{4})?$/, 'Please enter a valid ZIP code'),
++  country: z.literal('United States'),
+ })
+ 
+ export const checkoutSchema = z.object({
+diff --git a/types/index.ts b/types/index.ts
+index af77558..4b710a3 100644
+--- a/types/index.ts
++++ b/types/index.ts
+@@ -188,7 +188,7 @@ export interface Payment {
+   provider: string
+   status: PaymentStatus
+   amount: number
+-  currency: 'GBP'
++  currency: 'USD'
+   reference?: string
+   updatedAt: string
+ }
