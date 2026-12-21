@@ -15,8 +15,8 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     items: [
       {
         q: 'How much is delivery?',
-        a: `${shippingConfig.methods.map((m) => `${m.label}: ${m.price === 0 ? 'free' : `£${m.price.toFixed(2)}`}`).join('. ')}.${
-          shippingConfig.freeStandardThreshold !== null ? ` Standard delivery is free on orders over £${shippingConfig.freeStandardThreshold}.` : ''
+        a: `${shippingConfig.methods.map((m) => `${m.label}: ${m.price === 0 ? 'free' : `$${m.price.toFixed(2)}`}`).join('. ')}.${
+          shippingConfig.freeStandardThreshold !== null ? ` Standard delivery is free on orders over $${shippingConfig.freeStandardThreshold}.` : ''
         }`,
       },
       { q: 'Where do you deliver?', a: `We currently deliver within the ${shippingConfig.country}.` },

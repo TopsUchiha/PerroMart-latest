@@ -57,7 +57,7 @@ export function CartView() {
     )
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
       <ul className="flex flex-col divide-y divide-border border-y border-border">
         {lines.map(({ product, variant, item, lineTotal }) => {
           const max = Math.min(MAX_QUANTITY_PER_LINE, variant.stock)
@@ -66,7 +66,7 @@ export function CartView() {
               <Link href={`/products/${product.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-md bg-muted md:size-32">
                 <Image src={product.images[0] || '/placeholder.svg'} alt={product.name} fill sizes="128px" className="object-cover" />
               </Link>
-              <div className="flex flex-1 flex-col justify-between gap-3">
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
                 <div className="flex justify-between gap-4">
                   <div>
                     <h3 className="font-serif text-xl">
@@ -82,7 +82,7 @@ export function CartView() {
                   </div>
                   <p className="text-sm font-medium">{formatPrice(lineTotal)}</p>
                 </div>
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div className="flex h-10 items-center rounded-md border border-input">
                     <button type="button" aria-label={`Decrease quantity of ${product.name}`} disabled={item.quantity <= 1} onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)} className="inline-flex size-10 items-center justify-center disabled:opacity-40">
                       <Minus className="size-3.5" />

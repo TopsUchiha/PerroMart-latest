@@ -12,7 +12,7 @@ const columns = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-8 lg:grid-cols-[1.2fr_2fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-12 px-4 py-16 md:px-8 lg:grid-cols-[1.2fr_2fr]">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col leading-none">
             <span className="font-serif text-3xl font-semibold">PerroMart</span>
@@ -45,7 +45,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
           <address className="not-italic">
-            {siteConfig.contact.email} · {siteConfig.contact.phone}
+            {siteConfig.contact.address} · {siteConfig.contact.email} · {siteConfig.contact.phone}
           </address>
           <ul className="flex flex-wrap gap-4" aria-label="Social media">
             {siteConfig.social.map((s) => (

@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <AccordionItem value="delivery">
                 <AccordionTrigger className="font-serif text-xl">Delivery & returns</AccordionTrigger>
                 <AccordionContent className="text-sm leading-relaxed text-foreground/85">
-                  {shippingConfig.freeStandardThreshold !== null && `Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}. `}
+                  {shippingConfig.freeStandardThreshold !== null && `Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}. `}
                   See{' '}
                   <Link href="/policies/delivery" className="underline underline-offset-2">
                     delivery information

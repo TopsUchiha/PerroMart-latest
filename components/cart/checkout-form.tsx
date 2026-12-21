@@ -77,7 +77,7 @@ export function CheckoutForm() {
           lastName: v('lastName'),
           email: v('email'),
           phone: v('phone'),
-          address: { line1: v('line1'), line2: v('line2'), city: v('city'), postcode: v('postcode'), country: 'United Kingdom' },
+          address: { line1: v('line1'), line2: v('line2'), city: v('city'), state: v('state'), postcode: v('postcode'), country: 'United States' },
           deliveryMethod: delivery,
           paymentMethod: payment,
           items: lines.map((l) => l.item),
@@ -97,10 +97,11 @@ export function CheckoutForm() {
           <TextField label="Address line 1" name="line1" autoComplete="address-line1" required error={errors['address.line1']} />
           <TextField label="Address line 2 (optional)" name="line2" autoComplete="address-line2" error={errors['address.line2']} />
           <div className="grid gap-5 sm:grid-cols-2">
-            <TextField label="Town or city" name="city" autoComplete="address-level2" required error={errors['address.city']} />
-            <TextField label="Postcode" name="postcode" autoComplete="postal-code" required error={errors['address.postcode']} />
+            <TextField label="City" name="city" autoComplete="address-level2" required error={errors['address.city']} />
+            <TextField label="State (e.g. OH)" name="state" autoComplete="address-level1" required error={errors['address.state']} />
+            <TextField label="ZIP code" name="postcode" autoComplete="postal-code" required error={errors['address.postcode']} />
           </div>
-          <p className="text-sm text-muted-foreground">We currently deliver within the United Kingdom.</p>
+          <p className="text-sm text-muted-foreground">We currently deliver within the United States.</p>
         </Step>
         <Step n={3} title="Delivery method">
           <div className="flex flex-col gap-3">

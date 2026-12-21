@@ -9,13 +9,13 @@ export const roles: Role[] = [
   { id: 'role_support', name: 'customer_support', label: 'Customer Support', description: 'Views orders, customers and puppy enquiries.', permissions: ['orders:view', 'customers:view', 'enquiries:view'] },
 ]
 
-const addr = (name: string, city: string) => ({ id: `a_${name}`, fullName: name, line1: '[Demo address]', city, postcode: 'AB1 2CD', country: 'United Kingdom' })
+const addr = (name: string, city: string) => ({ id: `a_${name}`, fullName: name, line1: '[Demo address]', city, postcode: '00000', country: 'United States' })
 
 export const demoCustomers: Customer[] = [
-  { id: 'cus_1', email: 'customer.one@example.com', firstName: 'Demo', lastName: 'Customer One', status: 'active', addresses: [addr('Demo Customer One', 'Bath')], orderCount: 2, createdAt: '2026-08-02' },
-  { id: 'cus_2', email: 'customer.two@example.com', firstName: 'Demo', lastName: 'Customer Two', status: 'active', addresses: [addr('Demo Customer Two', 'York')], orderCount: 1, createdAt: '2026-09-14' },
+  { id: 'cus_1', email: 'customer.one@example.com', firstName: 'Demo', lastName: 'Customer One', status: 'active', addresses: [addr('Demo Customer One', 'Columbus')], orderCount: 2, createdAt: '2026-08-02' },
+  { id: 'cus_2', email: 'customer.two@example.com', firstName: 'Demo', lastName: 'Customer Two', status: 'active', addresses: [addr('Demo Customer Two', 'Cleveland')], orderCount: 1, createdAt: '2026-09-14' },
   { id: 'cus_3', email: 'customer.three@example.com', firstName: 'Demo', lastName: 'Customer Three', status: 'pending_verification', addresses: [], orderCount: 0, createdAt: '2026-12-01' },
-  { id: 'cus_4', email: 'customer.four@example.com', firstName: 'Demo', lastName: 'Customer Four', status: 'suspended', addresses: [addr('Demo Customer Four', 'Leeds')], orderCount: 1, createdAt: '2026-06-20' },
+  { id: 'cus_4', email: 'customer.four@example.com', firstName: 'Demo', lastName: 'Customer Four', status: 'suspended', addresses: [addr('Demo Customer Four', 'Cincinnati')], orderCount: 1, createdAt: '2026-06-20' },
 ]
 
 function order(n: number, c: Customer, status: Order['status'], pay: Order['payment']['status'], items: Order['items'], date: string): Order {
@@ -32,7 +32,7 @@ function order(n: number, c: Customer, status: Order['status'], pay: Order['paym
     deliveryCost,
     total: subtotal + deliveryCost,
     status,
-    payment: { id: `pay_${n}`, orderId: `ord_${n}`, provider: '[Payment provider]', status: pay, amount: subtotal + deliveryCost, currency: 'GBP', updatedAt: date },
+    payment: { id: `pay_${n}`, orderId: `ord_${n}`, provider: '[Payment provider]', status: pay, amount: subtotal + deliveryCost, currency: 'USD', updatedAt: date },
     deliveryMethod: subtotal >= 50 ? 'Standard (free)' : 'Standard',
     shippingAddress: c.addresses[0] ?? addr('Unknown', '-'),
     createdAt: date,

@@ -32,7 +32,7 @@ export function ShopBrowser({ products, categories, breeds, initialCategory }: {
   }, [products, category, breed, inStock, sort, catMap])
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-14">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
       <aside aria-label="Filters" className="flex flex-col gap-8">
         <nav aria-label="Categories" className="flex flex-col gap-3">
           <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Category</h2>

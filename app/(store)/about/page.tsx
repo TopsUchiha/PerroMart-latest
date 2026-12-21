@@ -24,7 +24,7 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col gap-5 leading-relaxed text-muted-foreground">
           <p className="text-pretty">
-            PerroMart began with a simple idea: finding a puppy and caring for a dog should feel calm, considered and personal.
+            Our main store is in Ohio. PerroMart began with a simple idea: finding a puppy and caring for a dog should feel calm, considered and personal.
           </p>
           <p className="text-pretty">
             Alongside our puppies, we keep a short, carefully chosen range of food, grooming tools, beds and everyday essentials — the

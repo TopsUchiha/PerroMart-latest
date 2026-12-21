@@ -66,24 +66,21 @@ export function SiteHeader() {
             <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-md hover:bg-muted" aria-label="Open menu">
               <Menu className="size-5" />
             </SheetTrigger>
-            <SheetContent side="left" className="w-full max-w-sm bg-background p-6">
+            <SheetContent side="left" className="w-full max-w-sm overflow-y-auto bg-background p-6">
               <SheetTitle className="font-serif text-2xl">Menu</SheetTitle>
               <SearchForm id="mobile-search" onSubmitted={() => setOpen(false)} />
               <nav aria-label="Mobile" className="flex flex-col">
-                {mainNav.map((item) => (
+                {[...mainNav, { label: 'Wishlist', href: '/wishlist' }].map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className="border-b border-border py-4 font-serif text-2xl text-foreground aria-[current=page]:text-primary"
+                    className="border-b border-border py-4 last:border-b-0 font-serif text-2xl text-foreground aria-[current=page]:text-primary"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <Link href="/wishlist" onClick={() => setOpen(false)} className="py-4 text-sm text-muted-foreground">
-                  Wishlist
-                </Link>
               </nav>
             </SheetContent>
           </Sheet>

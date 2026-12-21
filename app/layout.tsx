@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${cormorant.variable} ${dmSans.variable} bg-background`}>
+    <html lang="en-US" className={`${cormorant.variable} ${dmSans.variable} bg-background`}>
       <body className="font-sans antialiased">
         <StoreProvider>
           {children}

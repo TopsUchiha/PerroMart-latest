@@ -3,14 +3,14 @@ export const siteConfig = {
   shortName: 'PerroMart',
   tagline: 'The premium dog boutique & puppy marketplace',
   description:
-    'PerroMart is a premium dog boutique: meet Cavalier King Charles Spaniel and Shih Tzu puppies, and shop carefully selected food, grooming, comfort and everyday essentials.',
+    'PerroMart is a premium dog boutique in Ohio: meet Cavalier King Charles Spaniel and Shih Tzu puppies, and shop carefully selected food, grooming, comfort and everyday essentials.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pawmarket-xi.vercel.app',
-  currency: 'GBP',
-  locale: 'en-GB',
+  currency: 'USD',
+  locale: 'en-US',
   contact: {
     email: '[Business email to be confirmed]',
     phone: '[Business phone to be confirmed]',
-    address: '[Registered business address to be confirmed]',
+    address: 'Ohio, United States',
     hours: '[Opening hours to be confirmed]',
   },
   social: [
@@ -25,18 +25,18 @@ export const siteConfig = {
  * business confirms its delivery policy; the backend must recalculate on order creation.
  */
 export const shippingConfig = {
-  country: 'United Kingdom',
+  country: 'United States',
   /** Set to null to disable complimentary delivery messaging entirely. */
   freeStandardThreshold: 50 as number | null,
   methods: [
     { id: 'standard', label: 'Standard delivery', description: 'Estimated 3–5 working days', price: 4.95 },
     { id: 'express', label: 'Express delivery', description: 'Estimated 1–2 working days', price: 8.95 },
-    { id: 'collect', label: 'Click & collect', description: 'Collection details confirmed by email', price: 0 },
+    { id: 'collect', label: 'Click & collect', description: 'Collect from our Ohio store; details confirmed by email', price: 0 },
   ],
 } as const
 
 export const announcements: string[] = [
-  ...(shippingConfig.freeStandardThreshold !== null ? [`Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}`] : []),
+  ...(shippingConfig.freeStandardThreshold !== null ? [`Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}`] : []),
   'Cavalier King Charles Spaniel & Shih Tzu puppies — enquire today',
   'Every puppy enquiry is answered personally',
 ]

@@ -188,7 +188,7 @@ export interface Payment {
   provider: string
   status: PaymentStatus
   amount: number
-  currency: 'GBP'
+  currency: 'USD'
   reference?: string
   updatedAt: string
 }

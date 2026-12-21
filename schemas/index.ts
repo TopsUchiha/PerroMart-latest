@@ -46,13 +46,10 @@ export const addressSchema = z.object({
   fullName: name,
   line1: z.string().trim().min(3, 'Please enter your address').max(120),
   line2: z.string().trim().max(120).optional().or(z.literal('')),
-  city: z.string().trim().min(2, 'Please enter a town or city').max(80),
-  postcode: z
-    .string()
-    .trim()
-    .toUpperCase()
-    .regex(/^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/, 'Please enter a valid UK postcode'),
-  country: z.literal('United Kingdom'),
+  city: z.string().trim().min(2, 'Please enter a city').max(80),
+  state: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, 'Use the 2-letter state code'),
+  postcode: z.string().trim().regex(/^\d{5}(-\d{4})?$/, 'Please enter a valid ZIP code'),
+  country: z.literal('United States'),
 })
 
 export const checkoutSchema = z.object({

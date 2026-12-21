@@ -1,13 +1,13 @@
 import type { PuppyStatus } from '@/types'
 
-const currency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 
 export function formatPrice(value: number) {
   return currency.format(value)
 }
 
 export function formatDate(iso: string) {
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
 }
 
 export function ageInWeeks(dateOfBirth: string, now: Date = new Date()) {

@@ -9,7 +9,7 @@ export interface Policy {
 
 const freeDelivery =
   shippingConfig.freeStandardThreshold !== null
-    ? `Standard UK delivery is free on orders over £${shippingConfig.freeStandardThreshold}.`
+    ? `Standard US delivery is free on orders over $${shippingConfig.freeStandardThreshold}.`
     : 'Delivery charges are shown at checkout.'
 
 export const policies: Policy[] = [
@@ -21,7 +21,7 @@ export const policies: Policy[] = [
       {
         heading: 'Delivery options',
         paragraphs: [
-          ...shippingConfig.methods.map((m) => `${m.label} — ${m.price === 0 ? 'free' : `£${m.price.toFixed(2)}`}. ${m.description}.`),
+          ...shippingConfig.methods.map((m) => `${m.label} — ${m.price === 0 ? 'free' : `$${m.price.toFixed(2)}`}. ${m.description}.`),
           freeDelivery,
         ],
       },
@@ -56,7 +56,7 @@ export const policies: Policy[] = [
     sections: [
       { heading: 'What we collect', paragraphs: ['We collect the details you give us when you place an order, make an enquiry or join our newsletter — such as your name, email, phone number and delivery address.'] },
       { heading: 'How we use it', paragraphs: ['Your information is used to fulfil orders, respond to enquiries and, if you opt in, send occasional updates. We do not sell your personal data.'] },
-      { heading: 'Your rights', paragraphs: [`Under UK GDPR you can request access to, correction of or deletion of your data. Contact us at ${siteConfig.contact.email}.`] },
+      { heading: 'Your rights', paragraphs: [`You can request access to, correction of or deletion of your data. Contact us at ${siteConfig.contact.email}.`] },
     ],
   },
   {
@@ -65,7 +65,7 @@ export const policies: Policy[] = [
     summary: 'The terms that apply when you use PerroMart.',
     sections: [
       { heading: 'About these terms', paragraphs: [`These terms apply to purchases and enquiries made through ${siteConfig.name}. By placing an order you agree to them.`] },
-      { heading: 'Pricing and availability', paragraphs: ['Prices are shown in pounds sterling and include VAT where applicable. Products and puppies are subject to availability.'] },
+      { heading: 'Pricing and availability', paragraphs: ['Prices are shown in US dollars. Products and puppies are subject to availability.'] },
       { heading: 'Contact', paragraphs: [`Questions about these terms can be sent to ${siteConfig.contact.email}.`] },
     ],
   },

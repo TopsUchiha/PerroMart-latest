@@ -159,8 +159,8 @@ const promises = [
     title: 'Careful delivery',
     body:
       shippingConfig.freeStandardThreshold !== null
-        ? `Packed with care and delivered across the UK, with free standard delivery on orders over £${shippingConfig.freeStandardThreshold}.`
-        : 'Packed with care and delivered across the UK.',
+        ? `Packed with care and delivered across the USA, with free standard delivery on orders over $${shippingConfig.freeStandardThreshold}.`
+        : 'Packed with care and delivered across the USA.',
   },
 ]
 

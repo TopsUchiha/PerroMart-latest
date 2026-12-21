@@ -104,7 +104,7 @@ export function PurchasePanel({ product }: { product: Product }) {
       </div>
       <p className="text-xs text-muted-foreground">
         SKU {variant.sku}
-        {shippingConfig.freeStandardThreshold !== null && ` · Free standard UK delivery over £${shippingConfig.freeStandardThreshold}`}
+        {shippingConfig.freeStandardThreshold !== null && ` · Free standard US delivery over $${shippingConfig.freeStandardThreshold}`}
       </p>
     </div>
   )
