@@ -21,7 +21,7 @@ export default async function MediaAdmin({ searchParams }: { searchParams: Promi
   const [pictures, note] = await Promise.all([adminApi<any[]>('/media'), searchParams])
   return (
     <>
-      <AdminPageHeader title="Media Library" description="Every picture on your website. Replace changes it everywhere it is used." />
+      <AdminPageHeader title="Media Library" description="Your picture store. Uploading only saves a picture here. To show it, use Replace on the picture you want to swap out." />
       <div className="flex flex-col gap-4">
         <Notice {...note} />
         <div className="max-w-sm"><Upload label="Upload a new picture" /></div>

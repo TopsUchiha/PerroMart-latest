@@ -7,6 +7,14 @@ const paths: Record<string, string> = { breeds: '/breeds', categories: '/categor
 /** The backend validates every field and checks the role. */
 export async function saveRecord(f: FormData) {
   const section = String(f.get('section'))
+  if (section === 'settings') {
+    await finish('/settings', async () => {
+      const draft = Object.fromEntries(['email', 'phone', 'address', 'instagram', 'facebook', 'tiktok'].map((k) => [k, String(f.get(k) ?? '').trim()]))
+      if (Object.values(draft).slice(3).some((url) => url && !url.startsWith('https://'))) throw new Error('Social links must start with https://')
+      await adminApi('/content/store', 'PUT', { draft })
+      await adminApi('/content/store/publish', 'POST', {})
+    })
+  }
   const path = paths[section]
   if (!path) return
   await finish(`/${section}`, async () => {

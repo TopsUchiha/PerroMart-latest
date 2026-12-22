@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Container, Notice, PageHeader, linkButton } from '@/components/shared/page-parts'
+import { loadCatalog } from '@/services/live-catalog'
 import { siteConfig } from '@/data/site'
 
 export const metadata: Metadata = {
@@ -8,13 +9,13 @@ export const metadata: Metadata = {
   description: 'Get in touch with PerroMart about puppies, orders or anything else.',
 }
 
-const details = [
-  { label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-  { label: 'Phone', value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, '')}` },
-  { label: 'Address', value: siteConfig.contact.address },
-]
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  await loadCatalog()
+  const details = [
+    { label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+    { label: 'Phone', value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, '')}` },
+    { label: 'Address', value: siteConfig.contact.address },
+  ]
   return (
     <>
       <PageHeader

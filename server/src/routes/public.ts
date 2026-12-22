@@ -40,3 +40,12 @@ publicRoutes.post('/puppy-enquiries', async (req, res) => {
   await notifyStore('New puppy enquiry', `From ${d.name} <${d.email}>, ${d.phone}\n\n${d.message}`)
   res.status(201).json({ received: true })
 })
+
+// Held as "pending" until a staff member publishes it.
+const review = z.object({ productId: z.string().min(1).max(64), customerName: name, rating: z.coerce.number().int().min(1).max(5), title: z.string().trim().min(2).max(120), body: z.string().trim().min(5).max(2000) })
+publicRoutes.post('/reviews', async (req, res) => {
+  const d = parse(review, req.body)
+  const rows = await query("INSERT INTO reviews (product_id,customer_name,rating,title,body,status) SELECT id,$2,$3,$4,$5,'pending' FROM products WHERE id = $1 AND status = 'published' RETURNING id", [d.productId, d.customerName, d.rating, d.title, d.body])
+  if (!rows.length) throw new HttpError(422, 'That product is not available')
+  res.status(201).json({ received: true })
+})

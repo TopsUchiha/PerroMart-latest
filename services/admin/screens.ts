@@ -1,4 +1,5 @@
 import 'server-only'
+import { siteConfig } from '@/data/site'
 import { roles } from '@/data/admin-demo'
 import { adminApi } from '@/services/admin/api'
 
@@ -17,10 +18,15 @@ const role = (value?: string) => select('role', 'Role', roles.map((r) => [r.name
 
 export async function loadScreen(slug: string): Promise<Screen | null> {
   switch (slug) {
+    case 'settings': {
+      const saved = (await adminApi<any[]>('/content')).find((c) => c.key === 'store')?.published
+      const v = { ...siteConfig.contact, ...Object.fromEntries(siteConfig.social.map((s) => [s.label.toLowerCase(), s.url])), ...saved }
+      return { rows: [{ id: 'store', title: 'Edit phone, email, address and social links', fields: [field('email', 'Email', v.email, { type: 'email', required: true }), field('phone', 'Phone', v.phone, { required: true }), field('address', 'Address', v.address, { required: true }), ...siteConfig.social.map((s) => field(s.label.toLowerCase(), `${s.label} link (https://…)`, v[s.label.toLowerCase()], { type: 'url' }))] }] }
+    }
     case 'breeds':
-      return { create: breed(), rows: (await adminApi<any[]>('/breeds')).filter((b) => !b.archived_at).map((b) => ({ id: b.id, title: b.name, fields: breed(b), remove: 'breeds' })) }
+      return { create: breed(), rows: (await adminApi<any[]>('/breeds')).filter((b) => !b.archived_at).map((b) => ({ id: b.id, title: `Edit: ${b.name}`, fields: breed(b), remove: 'breeds' })) }
     case 'categories':
-      return { create: category(), rows: (await adminApi<any[]>('/categories')).map((c) => ({ id: c.id, title: c.name, fields: category(c), remove: 'categories' })) }
+      return { create: category(), rows: (await adminApi<any[]>('/categories')).map((c) => ({ id: c.id, title: `Edit: ${c.name}`, fields: category(c), remove: 'categories' })) }
     case 'orders': {
       const orders = await Promise.all((await adminApi<any[]>('/orders')).map((o) => adminApi(`/orders/${o.id}`)))
       return { rows: orders.map((o) => ({
@@ -43,7 +49,7 @@ export async function loadScreen(slug: string): Promise<Screen | null> {
       const [reviews, products] = await Promise.all([adminApi<any[]>('/reviews'), adminApi<any[]>('/products').catch(() => [])])
       return {
         create: products.length ? [select('productId', 'Product', products.map((p) => [p.id, p.name])), field('customerName', 'Customer name', undefined, { required: true }), select('rating', 'Stars', list(['5', '4', '3', '2', '1'])), field('title', 'Title', undefined, { required: true }), field('body', 'Review', undefined, { type: 'textarea', required: true })] : undefined,
-        rows: reviews.map((r) => ({ id: r.id, title: `${r.product} · ${r.rating}★ · ${r.customer_name} · ${r.status}`, info: `${r.title}\n${r.body}`, fields: [select('status', 'Visibility', list(['pending', 'published', 'hidden']), r.status)] })),
+        rows: reviews.map((r) => ({ id: r.id, title: `${r.status === 'pending' ? 'NEEDS APPROVAL · ' : ''}${r.product} · ${r.rating}★ · ${r.customer_name} · ${r.status}`, info: `${r.title}\n${r.body}`, fields: [select('status', 'Visibility', list(['pending', 'published', 'hidden']), r.status)] })),
       }
     }
     case 'staff':

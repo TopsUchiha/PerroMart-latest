@@ -1,5 +1,6 @@
 import 'server-only'
 import { cache } from 'react'
+import { siteConfig } from '@/data/site'
 import { setCatalog } from '@/services/catalog'
 import type { Breed, Product, ProductCategory, Puppy } from '@/types'
 
@@ -19,6 +20,11 @@ export const loadCatalog = cache(async () => {
     const products: Product[] = data.products.filter((p: any) => p.variants.length).map((p: any) => ({ id: p.id, slug: p.slug, name: p.name, categoryId: p.category_id, summary: p.summary, description: p.description, images: p.images.map(imageUrl), variantLabel: p.variant_label, specifications: p.specifications, suitableBreedIds: p.suitable_breed_ids, featured: p.featured, createdAt: day(p.created_at), variants: p.variants.map((v: any) => ({ id: v.id, label: v.label, price: v.price_cents / 100, compareAtPrice: v.compare_at_cents === null ? undefined : v.compare_at_cents / 100, stock: v.stock, sku: v.sku })), reviews: p.reviews.map((r: any, i: number) => ({ id: `${p.id}-${i}`, productId: p.id, customerName: r.customer_name, rating: r.rating, title: r.title, body: r.body, createdAt: day(r.created_at), verifiedPurchase: r.verified_purchase })) }))
     const breeds: Breed[] = data.breeds.map((b: any) => ({ id: b.id, slug: b.slug, name: b.name, tagline: b.tagline, summary: b.summary, description: b.description, image: imageUrl(b.image), gallery: b.gallery.map(imageUrl), characteristics: b.characteristics, size: { height: '', weight: '', category: '', ...b.size }, coat: b.coat, grooming: b.grooming, featured: b.featured, sortOrder: b.sort_order }))
     const categories: ProductCategory[] = data.categories.map((c: any) => ({ id: c.id, slug: c.slug, name: c.name, description: c.description, image: imageUrl(c.image), sortOrder: c.sort_order }))
+    const store = data.content?.store
+    if (store) {
+      for (const key of ['email', 'phone', 'address'] as const) if (store[key]) siteConfig.contact[key] = store[key]
+      for (const s of siteConfig.social) s.url = store[s.label.toLowerCase()] ?? s.url
+    }
     setCatalog(puppies, products, breeds, categories)
     return { puppies, products, breeds, categories }
   } catch (error) {

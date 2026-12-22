@@ -9,6 +9,7 @@ import { Gallery } from '@/components/shared/gallery'
 import { Breadcrumbs, Container, SectionHeading } from '@/components/shared/page-parts'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { shippingConfig } from '@/data/site'
+import { submitReview } from '@/services/reviews'
 import { formatDate } from '@/lib/format'
 import { averageRating, catalog } from '@/services/catalog'
 
@@ -20,6 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: product.name, description: product.summary, openGraph: { images: product.images.slice(0, 1) } }
 }
 
+const box = 'min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm'
+
 function Stars({ value, label }: { value: number; label: string }) {
   return (
     <span className="flex items-center gap-0.5" role="img" aria-label={label}>
@@ -30,7 +33,8 @@ function Stars({ value, label }: { value: number; label: string }) {
   )
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProductPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ review?: string }> }) {
+  const { review } = await searchParams
   await loadCatalog()
   const { slug } = await params
   const product = catalog.productBySlug(slug)
@@ -128,7 +132,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Container className="flex flex-col gap-10">
           <SectionHeading title="Reviews" description={rating !== null ? `${rating.toFixed(1)} out of 5 from ${product.reviews.length} reviews` : undefined} />
           {product.reviews.length === 0 ? (
-            <p className="text-muted-foreground">There are no reviews yet. Reviews can be left by verified customers after purchase.</p>
+            <p className="text-muted-foreground">There are no reviews yet. Be the first to leave one.</p>
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
               {product.reviews.map((r) => (
@@ -149,6 +153,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               ))}
             </ul>
           )}
+          {review === 'sent' && <p role="status">Thank you. Your review will appear once our team approves it.</p>}
+          {review === 'failed' && <p role="alert" className="text-destructive">Your review was not sent. Check each field and try again.</p>}
+          <form action={submitReview} className="grid max-w-xl gap-3">
+            <h3 className="font-serif text-2xl">Write a review</h3>
+            <input type="hidden" name="productId" value={product.id} />
+            <input type="hidden" name="slug" value={product.slug} />
+            <input name="customerName" required minLength={2} maxLength={80} placeholder="Your name" aria-label="Your name" className={box} />
+            <select name="rating" aria-label="Stars" className={box}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} stars</option>)}</select>
+            <input name="title" required minLength={2} maxLength={120} placeholder="Title" aria-label="Title" className={box} />
+            <textarea name="body" required minLength={5} maxLength={2000} rows={4} placeholder="Your review" aria-label="Your review" className={`${box} py-2`} />
+            <button className="h-11 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Send review</button>
+          </form>
         </Container>
       </section>
 

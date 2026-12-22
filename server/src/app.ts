@@ -24,7 +24,7 @@ app.use(mediaFiles)
 app.use(requireService)
 // Only trusted from here on: the website has proved itself and tells us who the visitor is.
 app.use(visitorLimit)
-app.post(['/newsletter/subscriptions', '/contact-messages', '/puppy-enquiries'], formLimit)
+app.post(['/newsletter/subscriptions', '/contact-messages', '/puppy-enquiries', '/reviews'], formLimit)
 app.post('/orders', orderLimit)
 app.use(express.json({ limit: '200kb' }))
 app.use('/admin/auth', authRoutes)

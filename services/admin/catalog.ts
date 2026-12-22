@@ -17,15 +17,24 @@ export async function saveProduct(f: FormData) {
     const id = text(f, 'id')
     const images = await photo(f)
     if (!id && !images) throw new Error('Add a photo')
-    const data = { name: text(f, 'name'), categoryId: text(f, 'categoryId'), summary: text(f, 'summary'), status: text(f, 'status'), ...(images ? { images } : {}) }
+    const data = { name: text(f, 'name'), categoryId: text(f, 'categoryId'), summary: text(f, 'summary'), status: text(f, 'status'), ...(text(f, 'description') ? { description: text(f, 'description').split(/\n\s*\n/).filter(Boolean) } : {}), ...(images ? { images } : {}) }
     const priceCents = cents(text(f, 'price'))
     const stock = Number(text(f, 'stock'))
-    if (!id) return adminApi('/products', 'POST', { ...data, slug: slug(data.name), description: [data.summary], specifications: [], suitableBreedIds: [], variants: [{ label: 'Standard', priceCents, stock, sku: slug(data.name).slice(-40) }] })
+    if (!id) return adminApi('/products', 'POST', { ...data, slug: slug(data.name), description: data.description ?? [data.summary], specifications: [], suitableBreedIds: [], variants: [{ label: 'Standard', priceCents, stock, sku: slug(data.name).slice(-40) }] })
     await adminApi(`/products/${id}`, 'PATCH', data)
     const variant = text(f, 'variantId')
     if (!variant) return
     await adminApi(`/variants/${variant}`, 'PATCH', { priceCents })
     const change = stock - Number(text(f, 'oldStock'))
+    if (change) await adminApi(`/variants/${variant}/stock`, 'POST', { change, reason: 'Admin edit' })
+  })
+}
+
+export async function saveOption(f: FormData) {
+  await finish('/products', async () => {
+    const variant = encodeURIComponent(text(f, 'variantId'))
+    await adminApi(`/variants/${variant}`, 'PATCH', { priceCents: cents(text(f, 'price')) })
+    const change = Number(text(f, 'stock')) - Number(text(f, 'oldStock'))
     if (change) await adminApi(`/variants/${variant}/stock`, 'POST', { change, reason: 'Admin edit' })
   })
 }
