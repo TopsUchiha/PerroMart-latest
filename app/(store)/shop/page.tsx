@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import { ShopBrowser } from '@/components/products/shop-browser'
 import { Container, PageHeader } from '@/components/shared/page-parts'
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  await loadCatalog()
   const { category } = await searchParams
   return (
     <>

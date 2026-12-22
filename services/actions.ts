@@ -1,5 +1,6 @@
 'use server'
 
+import { loadCatalog } from '@/services/live-catalog'
 import type { z } from 'zod'
 import {
   checkoutSchema,
@@ -39,6 +40,7 @@ export async function subscribeNewsletter(input: unknown) {
 export async function submitPuppyEnquiry(input: unknown) {
   const parsed = puppyEnquirySchema.safeParse(input)
   if (parsed.success) {
+    await loadCatalog()
     const puppy = catalog.puppies().find((p) => p.id === parsed.data.puppyId)
     if (!puppy) return { ok: false, message: 'Please check the highlighted fields.', fieldErrors: { puppyId: 'Please choose a puppy from the list' } }
   }

@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -11,11 +12,8 @@ import { shippingConfig } from '@/data/site'
 import { formatDate } from '@/lib/format'
 import { averageRating, catalog } from '@/services/catalog'
 
-export function generateStaticParams() {
-  return catalog.products().map((p) => ({ slug: p.slug }))
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadCatalog()
   const { slug } = await params
   const product = catalog.productBySlug(slug)
   if (!product) return { title: 'Product not found' }
@@ -33,6 +31,7 @@ function Stars({ value, label }: { value: number; label: string }) {
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadCatalog()
   const { slug } = await params
   const product = catalog.productBySlug(slug)
   if (!product) notFound()

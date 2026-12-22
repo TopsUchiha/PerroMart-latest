@@ -59,3 +59,8 @@ export function averageRating(product: Product) {
   if (product.reviews.length === 0) return null
   return product.reviews.reduce((s, r) => s + r.rating, 0) / product.reviews.length
 }
+
+export function setCatalog(livePuppies: typeof puppies, liveProducts: typeof products) {
+  puppies.splice(0, puppies.length, ...livePuppies)
+  products.splice(0, products.length, ...liveProducts)
+}

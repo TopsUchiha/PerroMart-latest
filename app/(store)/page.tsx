@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import {
   BreedsShowcase,
   FeaturedProducts,
@@ -10,7 +11,8 @@ import {
   ShopCategories,
 } from '@/components/home/home-sections'
 
-export default function HomePage() {
+export default async function HomePage() {
+  await loadCatalog()
   return (
     <>
       <Hero />

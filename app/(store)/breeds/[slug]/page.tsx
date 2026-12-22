@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -8,11 +9,8 @@ import { PuppyCard } from '@/components/puppies/puppy-card'
 import { Breadcrumbs, Container, SectionHeading, linkButton } from '@/components/shared/page-parts'
 import { catalog } from '@/services/catalog'
 
-export function generateStaticParams() {
-  return catalog.breeds().map((b) => ({ slug: b.slug }))
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadCatalog()
   const { slug } = await params
   const breed = catalog.breedBySlug(slug)
   if (!breed) return { title: 'Breed not found' }
@@ -20,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BreedPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadCatalog()
   const { slug } = await params
   const breed = catalog.breedBySlug(slug)
   if (!breed) notFound()

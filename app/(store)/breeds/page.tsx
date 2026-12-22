@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import { BreedCard } from '@/components/breeds/breed-card'
 import { Container, PageHeader } from '@/components/shared/page-parts'
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   description: 'Learn about the Cavalier King Charles Spaniel and the Shih Tzu — temperament, size, coat and grooming.',
 }
 
-export default function BreedsPage() {
+export default async function BreedsPage() {
+  await loadCatalog()
   const breeds = catalog.breeds()
   return (
     <>

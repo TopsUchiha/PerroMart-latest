@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import { PuppyBrowser } from '@/components/puppies/puppy-browser'
 import { Container, PageHeader } from '@/components/shared/page-parts'
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function PuppiesPage({ searchParams }: { searchParams: Promise<{ breed?: string }> }) {
+  await loadCatalog()
   const { breed } = await searchParams
   return (
     <>

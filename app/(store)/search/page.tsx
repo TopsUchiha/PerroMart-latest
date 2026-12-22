@@ -1,3 +1,4 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ProductCard } from '@/components/products/product-card'
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: 'Search', robots: { index: false } }
 const matches = (q: string, ...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(q))
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  await loadCatalog()
   const { q: raw = '' } = await searchParams
   const term = raw.trim().slice(0, 100)
   const q = term.toLowerCase()

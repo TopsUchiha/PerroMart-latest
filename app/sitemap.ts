@@ -1,9 +1,11 @@
+import { loadCatalog } from '@/services/live-catalog'
 import type { MetadataRoute } from 'next'
 import { policies } from '@/data/policies'
 import { siteConfig } from '@/data/site'
 import { catalog } from '@/services/catalog'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await loadCatalog()
   const url = (path: string) => new URL(path, siteConfig.url).toString()
   const staticPaths = ['/', '/puppies', '/shop', '/breeds', '/journal', '/about', '/contact', '/faq']
   return [
@@ -15,3 +17,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...policies.map((p) => ({ url: url(`/policies/${p.slug}`) })),
   ]
 }
+
+export const dynamic = 'force-dynamic'
