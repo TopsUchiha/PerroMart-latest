@@ -137,6 +137,14 @@ catalogRoutes.patch('/variants/:id', ...stockGuard, async (req, res) => {
   await audit(res.locals.admin, 'variant.updated', String(req.params.id), { fields: Object.keys(data) })
   res.json({ ok: true })
 })
+// A size can be removed as long as the product keeps at least one. Past orders keep their own copy.
+catalogRoutes.delete('/variants/:id', ...stockGuard, async (req, res) => {
+  const id = String(req.params.id)
+  const { rowCount } = await pool.query('DELETE FROM product_variants v WHERE v.id = $1 AND (SELECT count(*) FROM product_variants o WHERE o.product_id = v.product_id) > 1', [id])
+  if (!rowCount) throw new HttpError(409, 'A product needs at least one size')
+  await audit(res.locals.admin, 'variant.deleted', id)
+  res.json({ ok: true })
+})
 catalogRoutes.post('/variants/:id/stock', ...stockGuard, async (req, res) => {
   const d = parse(z.object({ change: z.number().int().min(-100_000).max(100_000), reason: text().min(3) }), req.body)
   const id = String(req.params.id)
