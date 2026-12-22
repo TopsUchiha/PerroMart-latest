@@ -9,10 +9,9 @@ export const metadata: Metadata = {
 }
 
 const details = [
-  { label: 'Email', value: siteConfig.contact.email },
-  { label: 'Phone', value: siteConfig.contact.phone },
+  { label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+  { label: 'Phone', value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, '')}` },
   { label: 'Address', value: siteConfig.contact.address },
-  { label: 'Opening hours', value: siteConfig.contact.hours },
 ]
 
 export default function ContactPage() {
@@ -29,7 +28,9 @@ export default function ContactPage() {
           {details.map((d) => (
             <div key={d.label} className="flex flex-col gap-1 px-5 py-4">
               <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{d.label}</dt>
-              <dd className="text-foreground">{d.value}</dd>
+              <dd className="break-words text-foreground">
+                {d.href ? <a href={d.href} className="hover:text-primary">{d.value}</a> : d.value}
+              </dd>
             </div>
           ))}
         </dl>

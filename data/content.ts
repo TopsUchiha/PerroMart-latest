@@ -1,10 +1,6 @@
 import type { Article, Testimonial } from '@/types'
 
-export const testimonials: Testimonial[] = [
-  { id: 't1', quote: 'The whole enquiry felt personal and unhurried. We always knew what the next step would be.', author: 'Demonstration review', context: 'Puppy enquiry', isDemo: true },
-  { id: 't2', quote: 'Beautiful, practical things for our Cavalier. The harness fits perfectly.', author: 'Demonstration review', context: 'Shop customer', isDemo: true },
-  { id: 't3', quote: 'Helpful grooming advice for our Shih Tzu’s coat, and the brush set has made such a difference.', author: 'Demonstration review', context: 'Shop customer', isDemo: true },
-]
+export const testimonials: Testimonial[] = []
 
 export const articles: Article[] = [
   {

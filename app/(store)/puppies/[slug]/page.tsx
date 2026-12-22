@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { PuppyEnquiryForm } from '@/components/forms/puppy-enquiry-form'
 import { PuppyCard, PuppyStatusBadge } from '@/components/puppies/puppy-card'
 import { Gallery } from '@/components/shared/gallery'
-import { Breadcrumbs, Container, Notice, SectionHeading, linkButton } from '@/components/shared/page-parts'
+import { Breadcrumbs, Container, SectionHeading, linkButton } from '@/components/shared/page-parts'
 import { formatAge, formatDate, formatPrice } from '@/lib/format'
 import { catalog } from '@/services/catalog'
 
@@ -61,7 +61,6 @@ export default async function PuppyPage({ params }: { params: Promise<{ slug: st
               <h1 className="font-serif text-5xl font-medium md:text-6xl">{puppy.name}</h1>
               <p className="text-pretty text-lg leading-relaxed text-muted-foreground">{puppy.summary}</p>
             </div>
-            {puppy.isDemo && <Notice>This is a demonstration listing. Real puppy details will be supplied and verified by the breeder before publication.</Notice>}
             <dl className="grid grid-cols-2 border-t border-border">
               {facts.map((f) => (
                 <div key={f.label} className="flex flex-col gap-1 border-b border-border py-4">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Container, Notice, PageHeader } from '@/components/shared/page-parts'
+import { Container, PageHeader } from '@/components/shared/page-parts'
 import { policies, policyBySlug } from '@/data/policies'
 
 export function generateStaticParams() {
@@ -33,7 +33,6 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               ))}
             </section>
           ))}
-          <Notice>This policy is a working draft and should be reviewed by the business before launch.</Notice>
         </div>
         <nav aria-label="Policies" className="flex flex-col gap-2 self-start border-l border-border pl-5 text-sm">
           {policies.map((p) => (

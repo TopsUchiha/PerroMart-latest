@@ -14,7 +14,7 @@ export const products: Product[] = [
       'A lightweight padded harness designed to distribute pressure across the chest rather than the neck. Finished in a muted sage with solid brass buckles.',
       'Measure your dog’s chest girth before ordering and refer to the size guide.',
     ],
-    images: ['/images/prod-harness.png', '/images/cat-collars.png'],
+    images: ['/images/prod-harness.png'],
     variantLabel: 'Size',
     variants: [
       { id: 'v_harness_xs', label: 'XS (33–40 cm)', price: 38, stock: 12, sku: 'HAR-SAGE-XS' },
@@ -40,7 +40,7 @@ export const products: Product[] = [
     description: [
       'A two-piece grooming set suited to long and feathered coats. The pin brush works through the coat gently, and the steel comb finishes ears and feathering.',
     ],
-    images: ['/images/prod-brush.png', '/images/cat-grooming.png'],
+    images: ['/images/prod-brush.png'],
     variantLabel: 'Set',
     variants: [{ id: 'v_brush_std', label: 'Standard set', price: 32, compareAtPrice: 40, stock: 18, sku: 'GRM-BEECH-SET' }],
     specifications: [
@@ -59,7 +59,7 @@ export const products: Product[] = [
     categoryId: 'cat_beds',
     summary: 'A soft oatmeal herringbone blanket for sofas, beds and car journeys.',
     description: ['Woven in a classic herringbone with a soft hand-feel. Ideal for lining a bed or protecting a favourite chair.'],
-    images: ['/images/prod-blanket.png', '/images/cat-beds.png'],
+    images: ['/images/prod-blanket.png'],
     variantLabel: 'Size',
     variants: [
       { id: 'v_blanket_s', label: 'Small (70 × 90 cm)', price: 45, stock: 9, sku: 'BED-HERR-S' },
@@ -81,7 +81,7 @@ export const products: Product[] = [
     categoryId: 'cat_food',
     summary: 'A weighted matte stoneware bowl in muted sage.',
     description: ['Hand-glazed stoneware with a heavy base to reduce tipping. Suitable for food or water.'],
-    images: ['/images/prod-bowl.png', '/images/cat-food.png'],
+    images: ['/images/prod-bowl.png'],
     variantLabel: 'Size',
     variants: [
       { id: 'v_bowl_s', label: 'Small (15 cm)', price: 22, stock: 20, sku: 'FD-BOWL-S' },
@@ -103,7 +103,7 @@ export const products: Product[] = [
     categoryId: 'cat_collars',
     summary: 'Full-grain leather collar with a matching 1.2 m lead.',
     description: ['Cut from full-grain leather that softens with wear, finished with brass hardware.'],
-    images: ['/images/cat-collars.png', '/images/prod-harness.png'],
+    images: ['/images/cat-collars.png'],
     variantLabel: 'Collar size',
     variants: [
       { id: 'v_collar_s', label: 'S (25–32 cm)', price: 58, stock: 7, sku: 'COL-TAN-S' },
@@ -141,7 +141,7 @@ export const products: Product[] = [
     categoryId: 'cat_beds',
     summary: 'A deep, raised-edge round bed in soft sage bouclé.',
     description: ['A raised rim to rest a chin on, with a removable, washable cover.'],
-    images: ['/images/cat-beds.png', '/images/prod-blanket.png'],
+    images: ['/images/cat-beds.png'],
     variantLabel: 'Size',
     variants: [
       { id: 'v_bed_s', label: 'Small (60 cm)', price: 85, stock: 5, sku: 'BED-BOU-S' },

@@ -185,6 +185,7 @@ export function Promises() {
 
 export function Testimonials() {
   const items = catalog.testimonials()
+  if (items.length === 0) return null
   return (
     <section className="py-20 md:py-28">
       <Container className="flex flex-col gap-12">

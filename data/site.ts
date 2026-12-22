@@ -8,15 +8,15 @@ export const siteConfig = {
   currency: 'USD',
   locale: 'en-US',
   contact: {
-    email: '[Business email to be confirmed]',
-    phone: '[Business phone to be confirmed]',
+    email: 'perromartsupport@gmail.com',
+    phone: '+1 (330) 546-6826',
     address: 'Ohio, United States',
-    hours: '[Opening hours to be confirmed]',
   },
+  /** Add each profile's full URL to turn its name into a link. */
   social: [
-    { label: 'Instagram', handle: '[Instagram handle to be confirmed]' },
-    { label: 'Facebook', handle: '[Facebook page to be confirmed]' },
-    { label: 'TikTok', handle: '[TikTok handle to be confirmed]' },
+    { label: 'Instagram', url: '' },
+    { label: 'Facebook', url: '' },
+    { label: 'TikTok', url: '' },
   ],
 }
 

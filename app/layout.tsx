@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     images: [{ url: '/images/hero.png', width: 1344, height: 756, alt: 'A Cavalier King Charles Spaniel and a Shih Tzu resting together on a linen sofa' }],
   },
   twitter: { card: 'summary_large_image' },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  icons: { icon: '/icon-512.png', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = {

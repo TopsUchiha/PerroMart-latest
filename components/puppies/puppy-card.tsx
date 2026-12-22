@@ -47,7 +47,6 @@ export function PuppyCard({ puppy, breed }: { puppy: Puppy; breed?: Breed }) {
         <p className="text-sm text-muted-foreground">
           {breed?.name} · {puppy.gender === 'male' ? 'Boy' : 'Girl'} · {formatAge(puppy.dateOfBirth)}
         </p>
-        {puppy.isDemo && <p className="text-xs text-muted-foreground italic">Demonstration listing</p>}
       </div>
     </article>
   )

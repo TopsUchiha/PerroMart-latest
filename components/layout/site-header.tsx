@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -12,9 +13,9 @@ import { AnnouncementBar } from './announcement-bar'
 
 function Logo() {
   return (
-    <Link href="/" className="flex flex-col leading-none" aria-label={`${siteConfig.name} home`}>
-      <span className="font-serif text-2xl font-semibold tracking-wide text-foreground md:text-3xl">PerroMart</span>
-      <span className="text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground">Dog boutique</span>
+    <Link href="/" className="flex shrink-0 items-center gap-1.5" aria-label={`${siteConfig.name} home`}>
+      <Image src="/images/logo-mark.png" alt="" width={351} height={351} priority className="h-9 w-auto sm:h-11 md:h-13" />
+      <Image src="/images/logo-wordmark.png" alt="" width={492} height={127} priority className="h-6 w-auto sm:h-8 md:h-10" />
     </Link>
   )
 }
@@ -60,7 +61,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/85">
       <AnnouncementBar />
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 md:h-20 md:px-8">
         <div className="flex items-center gap-2 lg:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-md hover:bg-muted" aria-label="Open menu">
