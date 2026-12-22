@@ -10,6 +10,7 @@ export function ReviewForm({ status, product, products }: { status?: string; pro
       {status === 'failed' && <p role="alert" className="text-destructive">Your review was not sent. Check each field and try again.</p>}
       <form action={submitReview} className="grid max-w-xl gap-3">
         <h3 className="font-serif text-2xl">Write a review</h3>
+        <input name="hp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         <input type="hidden" name="slug" value={product?.slug ?? ''} />
         {product ? <input type="hidden" name="productId" value={product.id} /> : (
           <select name="productId" required aria-label="Product" className={box}>

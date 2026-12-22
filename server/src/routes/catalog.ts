@@ -127,6 +127,8 @@ catalogRoutes.get('/inventory', ...stockGuard, async (req, res) => {
 catalogRoutes.post('/products/:id/variants', ...stockGuard, async (req, res) => {
   const data = parse(variant, req.body)
   const id = await insert(pool, 'product_variants', { ...data, productId: String(req.params.id) })
+  // A new size goes after the existing ones, not in front of them.
+  await query('UPDATE product_variants SET position = (SELECT coalesce(max(position), 0) + 1 FROM product_variants WHERE product_id = $1 AND id <> $2) WHERE id = $2', [String(req.params.id), id])
   await audit(res.locals.admin, 'variant.created', id)
   res.status(201).json({ id })
 })

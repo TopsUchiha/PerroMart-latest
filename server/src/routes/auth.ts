@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { Router } from 'express'
 import { z } from 'zod'
 import { config } from '../config.js'
-import { emailReady, sendEmail } from '../email.js'
+import { emailReady, sendEmail, notifyStore } from '../email.js'
 import { query, transaction } from '../db.js'
 import { loginLimit, resetLimit } from '../limits.js'
 import { audit, HttpError, parse, requireAdmin, sha256, type AdminIdentity } from '../http.js'
@@ -39,6 +39,7 @@ authRoutes.post('/login', loginLimit, async (req, res) => {
   await query('DELETE FROM admin_sessions WHERE expires_at <= now()')
   const [session] = await query('INSERT INTO admin_sessions (token_hash, admin_id, expires_at) VALUES ($1,$2, now() + make_interval(mins => $3)) RETURNING expires_at', [sha256(token), admin.id, config.sessionMinutes])
   await audit(admin, 'login')
+  await notifyStore('Admin sign-in', `${admin.email} signed in to the PerroMart admin. If this was not you, change the password now.`)
   const role = admin.role as RoleName
   res.json({ token, expiresAt: session.expires_at, admin: { email: admin.email, firstName: admin.first_name, lastName: admin.last_name, role, permissions: rolePermissions[role] } })
 })

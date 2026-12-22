@@ -1,4 +1,5 @@
 import 'server-only'
+import { SESSION_COOKIE } from '@/lib/admin/config'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { adminHref } from '@/lib/admin/config'
@@ -8,7 +9,7 @@ export async function adminApi<T = any>(path: string, method = 'GET', body?: unk
   await requireAdmin()
   const res = await fetch(new URL(`/admin${path}`, process.env.BACKEND_API_URL), {
     method, cache: 'no-store',
-    headers: { Authorization: `Bearer ${process.env.BACKEND_SERVICE_TOKEN}`, 'x-admin-session': (await cookies()).get('pm_admin_session')?.value ?? '', 'Content-Type': type },
+    headers: { Authorization: `Bearer ${process.env.BACKEND_SERVICE_TOKEN}`, 'x-admin-session': (await cookies()).get(SESSION_COOKIE)?.value ?? '', 'Content-Type': type },
     body: body instanceof ArrayBuffer ? body : body === undefined ? undefined : JSON.stringify(body),
   })
   const data = await res.json()
