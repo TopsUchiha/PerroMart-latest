@@ -18,6 +18,12 @@ export type Permission =
   | 'enquiries:view'
   | 'roles:manage'
   | 'reports:view'
+  | 'enquiries:manage'
+  | 'reviews:manage'
+  | 'content:manage'
+  | 'media:manage'
+  | 'settings:manage'
+  | 'activity:view'
 
 export interface Role {
   id: ID
