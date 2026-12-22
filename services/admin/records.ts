@@ -15,6 +15,10 @@ export async function saveRecord(f: FormData) {
       await adminApi('/content/store/publish', 'POST', {})
     })
   }
+  if (section === 'account') {
+    // Not trimmed: spaces can be part of a password. The backend also signs out other sessions.
+    await finish('/account', () => adminApi('/auth/change-password', 'POST', { currentPassword: String(f.get('currentPassword')), newPassword: String(f.get('newPassword')) }))
+  }
   const path = paths[section]
   if (!path) return
   await finish(`/${section}`, async () => {

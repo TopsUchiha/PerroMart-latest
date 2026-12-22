@@ -182,3 +182,14 @@ test('one visitor cannot flood the forms, and others are unaffected', async () =
   assert.equal(await send('203.0.113.5'), 429)
   assert.equal(await send('203.0.113.6'), 201)
 })
+
+test('reviews wait for approval, and size deletion is protected', async () => {
+  const [product] = await db.query("SELECT p.id FROM products p JOIN product_variants v ON v.product_id = p.id WHERE p.status = 'published' GROUP BY p.id HAVING count(*) > 1 LIMIT 1")
+  const review = { productId: product.id, customerName: 'Test Person', rating: 5, title: 'Hidden until approved', body: 'A test review body', status: 'published' }
+  assert.equal((await call('POST', '/reviews', review)).status, 201)
+  const [row] = await db.query("SELECT status FROM reviews WHERE title = 'Hidden until approved'")
+  assert.equal(row.status, 'pending')
+  assert.ok(!JSON.stringify((await call('GET', '/catalog')).body).includes('Hidden until approved'))
+  const [variant] = await db.query('SELECT id FROM product_variants WHERE product_id = $1 LIMIT 1', [product.id])
+  assert.equal((await call('DELETE', `/admin/variants/${variant.id}`)).status, 401)
+})

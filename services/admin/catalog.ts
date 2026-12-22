@@ -4,7 +4,7 @@ import { adminApi, cents, finish, photo, slug, text } from '@/services/admin/api
 
 export async function savePuppy(f: FormData) {
   await finish('/puppies', async () => {
-    const id = text(f, 'id')
+    const id = encodeURIComponent(text(f, 'id'))
     const images = await photo(f)
     if (!id && !images) throw new Error('Add a photo')
     const data = { name: text(f, 'name'), breedId: text(f, 'breedId'), gender: text(f, 'gender'), dateOfBirth: text(f, 'dateOfBirth'), priceCents: text(f, 'price') ? cents(text(f, 'price')) : null, status: text(f, 'status'), colour: text(f, 'colour'), summary: text(f, 'summary'), description: text(f, 'description').split(/\n\s*\n/).filter(Boolean), published: f.has('published'), ...(images ? { images } : {}) }
@@ -14,7 +14,7 @@ export async function savePuppy(f: FormData) {
 
 export async function saveProduct(f: FormData) {
   await finish('/products', async () => {
-    const id = text(f, 'id')
+    const id = encodeURIComponent(text(f, 'id'))
     const all = (key: string) => f.getAll(key).map((v) => String(v).trim())
     const [ids, labels, prices, was, stocks, oldStocks] = ['variantId', 'label', 'price', 'was', 'stock', 'oldStock'].map(all)
     const remove = all('remove')
@@ -36,8 +36,8 @@ export async function saveProduct(f: FormData) {
     for (const v of sizes) {
       if (!v.variantId) await adminApi(`/products/${id}/variants`, 'POST', added(v))
       else if (!remove.includes(v.variantId)) {
-        await adminApi(`/variants/${v.variantId}`, 'PATCH', size(v))
-        if (v.stock !== v.oldStock) await adminApi(`/variants/${v.variantId}/stock`, 'POST', { change: v.stock - v.oldStock, reason: 'Admin edit' })
+        await adminApi(`/variants/${encodeURIComponent(v.variantId)}`, 'PATCH', size(v))
+        if (v.stock !== v.oldStock) await adminApi(`/variants/${encodeURIComponent(v.variantId)}/stock`, 'POST', { change: v.stock - v.oldStock, reason: 'Admin edit' })
       }
     }
     for (const variantId of remove) await adminApi(`/variants/${encodeURIComponent(variantId)}`, 'DELETE')

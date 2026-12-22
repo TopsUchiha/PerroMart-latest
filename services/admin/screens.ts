@@ -24,6 +24,8 @@ export async function loadScreen(slug: string): Promise<Screen | null> {
       const v = { ...siteConfig.contact, ...Object.fromEntries(siteConfig.social.map((s) => [s.label.toLowerCase(), s.url])), ...saved }
       return { rows: [{ id: 'store', title: 'Edit phone, email, address and social links', fields: [field('email', 'Email', v.email, { type: 'email', required: true }), field('phone', 'Phone', v.phone, { required: true }), field('address', 'Address', v.address, { required: true }), ...siteConfig.social.map((s) => field(s.label.toLowerCase(), `${s.label} link (https://…)`, v[s.label.toLowerCase()], { type: 'url' }))] }] }
     }
+    case 'account':
+      return { rows: [{ id: 'password', title: 'Change your password', fields: [field('currentPassword', 'Current password', undefined, { type: 'password', required: true }), field('newPassword', 'New password (12+ characters, a letter and a number)', undefined, { type: 'password', required: true })] }] }
     case 'breeds':
       return { create: breed(), rows: (await adminApi<any[]>('/breeds')).filter((b) => !b.archived_at).map((b) => ({ id: b.id, title: `Edit: ${b.name}`, fields: breed(b), remove: 'breeds' })) }
     case 'categories':
