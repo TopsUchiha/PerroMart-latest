@@ -1,4 +1,5 @@
 import 'server-only'
+import { headers } from 'next/headers'
 import type { ServiceResult } from '@/types'
 
 /**
@@ -22,11 +23,15 @@ export function isBackendConfigured() {
 export async function apiRequest<T>(path: string, init: { method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown }): Promise<ServiceResult<T>> {
   if (!config.baseUrl) return { ok: false, error: BACKEND_UNAVAILABLE }
 
+  // Vercel sets this header itself, so a visitor cannot forge it.
+  const clientIp = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim()
+
   try {
     const res = await fetch(new URL(path, config.baseUrl), {
       method: init.method,
       headers: {
         'Content-Type': 'application/json',
+        ...(clientIp ? { 'x-client-ip': clientIp } : {}),
         ...(config.serviceToken ? { Authorization: `Bearer ${config.serviceToken}` } : {}),
       },
       body: init.body ? JSON.stringify(init.body) : undefined,
@@ -34,6 +39,7 @@ export async function apiRequest<T>(path: string, init: { method: 'GET' | 'POST'
       cache: 'no-store',
     })
     if (res.status === 404) return { ok: false, error: BACKEND_UNAVAILABLE } // not built yet, e.g. checkout
+    if (res.status === 429) return { ok: false, error: 'Too many attempts. Please wait a few minutes and try again.' }
     if (!res.ok) return { ok: false, error: 'Something went wrong. Please try again shortly.' }
     return { ok: true, data: (await res.json()) as T }
   } catch {

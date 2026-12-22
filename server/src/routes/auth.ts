@@ -1,10 +1,10 @@
 import { randomBytes } from 'node:crypto'
 import { Router } from 'express'
-import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { config } from '../config.ts'
 import { emailReady, sendEmail } from '../email.ts'
 import { query, transaction } from '../db.ts'
+import { loginLimit, resetLimit } from '../limits.ts'
 import { audit, HttpError, parse, requireAdmin, sha256, type AdminIdentity } from '../http.ts'
 import { hashPassword, verifyPassword } from '../passwords.ts'
 import { rolePermissions, type RoleName } from '../permissions.ts'
@@ -16,7 +16,7 @@ const decoy = hashPassword(randomBytes(16).toString('hex'))
 
 export const authRoutes = Router()
 
-authRoutes.post('/login', rateLimit({ windowMs: 15 * 60_000, limit: 50, standardHeaders: true, legacyHeaders: false }), async (req, res) => {
+authRoutes.post('/login', loginLimit, async (req, res) => {
   const { email, password } = parse(z.object({ email: z.string().trim().toLowerCase().max(254), password: z.string().min(1).max(128) }), req.body)
   const [admin] = await query('SELECT *, locked_until > now() AS locked FROM admins WHERE lower(email) = $1', [email])
   const correct = await verifyPassword(password, admin?.password_hash ?? (await decoy))
@@ -68,8 +68,6 @@ authRoutes.post('/change-password', requireAdmin, async (req, res) => {
   })
   res.json({ ok: true })
 })
-
-const resetLimit = rateLimit({ windowMs: 15 * 60_000, limit: 20, standardHeaders: true, legacyHeaders: false })
 
 authRoutes.post('/password-reset', resetLimit, async (req, res) => {
   const { email } = parse(z.object({ email: z.string().trim().toLowerCase().max(254) }), req.body)

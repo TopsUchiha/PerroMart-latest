@@ -38,7 +38,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); submit(formValues(e.currentTarget)) }}>
       <input type="hidden" name="token" value={token} />
-      <TextField label="New password" name="password" type="password" autoComplete="new-password" hint="At least 10 characters, with a letter and a number." error={errors.password} />
+      <TextField label="New password" name="password" type="password" autoComplete="new-password" hint="At least 12 characters, with a letter and a number." error={errors.password} />
       <TextField label="Confirm password" name="confirmPassword" type="password" autoComplete="new-password" error={errors.confirmPassword} />
       {errors.token && <p role="alert" className="text-sm text-destructive">{errors.token}</p>}
       <FormStatus status={status} />

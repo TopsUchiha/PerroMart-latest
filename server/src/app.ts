@@ -1,8 +1,8 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
-import { rateLimit } from 'express-rate-limit'
 import helmet from 'helmet'
 import { query } from './db.ts'
 import { HttpError, requireService } from './http.ts'
+import { formLimit, ipLimit, orderLimit, visitorLimit } from './limits.ts'
 import { adminRoutes } from './routes/admin.ts'
 import { authRoutes } from './routes/auth.ts'
 import { catalogRoutes, storefrontRoutes } from './routes/catalog.ts'
@@ -14,15 +14,18 @@ import { publicRoutes } from './routes/public.ts'
 export const app = express()
 app.set('trust proxy', 1)
 app.use(helmet())
-app.use(rateLimit({ windowMs: 60_000, limit: 600, standardHeaders: true, legacyHeaders: false }))
 
-app.get('/health', async (_req, res) => {
+app.get('/health', ipLimit, async (_req, res) => {
   await query('SELECT 1')
   res.json({ ok: true })
 })
 
 app.use(mediaFiles)
 app.use(requireService)
+// Only trusted from here on: the website has proved itself and tells us who the visitor is.
+app.use(visitorLimit)
+app.post(['/newsletter/subscriptions', '/contact-messages', '/puppy-enquiries'], formLimit)
+app.post('/orders', orderLimit)
 app.use(express.json({ limit: '200kb' }))
 app.use('/admin/auth', authRoutes)
 // Each route below checks the staff session and permission itself.
@@ -43,3 +46,6 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (status >= 500) console.error(error)
   res.status(status).json({ error: error instanceof HttpError ? error.message : status >= 500 ? 'Something went wrong' : 'Invalid request' })
 })
+
+// Vercel runs the app from this export.
+export default app

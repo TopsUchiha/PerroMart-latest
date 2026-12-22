@@ -2,6 +2,7 @@ import express, { Router } from 'express'
 import type pg from 'pg'
 import { z } from 'zod'
 import { pool, query, transaction } from '../db.ts'
+import { ipLimit } from '../limits.ts'
 import { audit, can, HttpError, parse, requireAdmin } from '../http.ts'
 
 const guard = [requireAdmin, can('media:manage')]
@@ -33,7 +34,7 @@ async function find(id: string) {
 
 /** Public: uploaded pictures are shown on the website. */
 export const mediaFiles = Router()
-mediaFiles.get('/files/:id', async (req, res) => {
+mediaFiles.get('/files/:id', ipLimit, async (req, res) => {
   const [row] = await query('SELECT data, mime_type FROM media WHERE id = $1 AND data IS NOT NULL', [req.params.id])
   if (!row) return void res.status(404).end()
   res.set({ 'content-type': row.mime_type, 'cache-control': 'public, max-age=31536000, immutable', 'cross-origin-resource-policy': 'cross-origin' }).send(row.data)

@@ -30,8 +30,9 @@ before(async () => {
 })
 after(() => close())
 
+let visitors = 0
 async function call(method: string, path: string, body?: unknown, session?: string, auth = `Bearer ${'t'.repeat(40)}`) {
-  const res = await fetch(base + path, { method, headers: { authorization: auth, 'content-type': 'application/json', ...(session ? { 'x-admin-session': session } : {}) }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) })
+  const res = await fetch(base + path, { method, headers: { authorization: auth, 'content-type': 'application/json', 'x-client-ip': `198.51.100.${++visitors % 250}`, ...(session ? { 'x-admin-session': session } : {}) }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) })
   return { status: res.status, body: (await res.json()) as any }
 }
 const login = async (email: string, password: string) => call('POST', '/admin/auth/login', { email, password })
@@ -173,4 +174,11 @@ test('catalogue, stock, orders, pictures and content', async () => {
 test('every staff route refuses people who are not signed in', async () => {
   for (const path of ['breeds', 'puppies', 'categories', 'products', 'inventory', 'media', 'orders', 'customers', 'reviews', 'content', 'reports/summary', 'notifications', 'contact-messages', 'subscribers', 'enquiries', 'staff', 'activity'])
     assert.equal((await call('GET', `/admin/${path}`)).status, 401, path)
+})
+
+test('one visitor cannot flood the forms, and others are unaffected', async () => {
+  const send = (ip: string) => fetch(base + '/newsletter/subscriptions', { method: 'POST', headers: { authorization: `Bearer ${'t'.repeat(40)}`, 'content-type': 'application/json', 'x-client-ip': ip }, body: JSON.stringify({ email: 'flood@b.com' }) }).then((r) => r.status)
+  for (let i = 0; i < 10; i++) assert.equal(await send('203.0.113.5'), 201)
+  assert.equal(await send('203.0.113.5'), 429)
+  assert.equal(await send('203.0.113.6'), 201)
 })

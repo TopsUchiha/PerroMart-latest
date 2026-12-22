@@ -8,7 +8,7 @@ const phone = z
   .regex(/^[+()\d\s-]{7,20}$/, 'Please enter a valid phone number')
 const password = z
   .string()
-  .min(10, 'Use at least 10 characters')
+  .min(12, 'Use at least 12 characters')
   .max(128)
   .regex(/[A-Za-z]/, 'Include at least one letter')
   .regex(/\d/, 'Include at least one number')
