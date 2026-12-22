@@ -8,6 +8,7 @@ interface Row { id: string; title: string; info?: string; fields?: Input[]; remo
 interface Screen { create?: Input[]; rows: Row[] }
 
 const list = (values: string[]) => values.map((v) => [v, v.replace('_', ' ')])
+const when = (value: string) => new Date(value).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }) + ' (Ohio time)'
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`
 const select = (name: string, label: string, options: string[][], value?: string): Input => ({ name, label, options, value })
 const field = (name: string, label: string, value?: string, more: Partial<Input> = {}): Input => ({ name, label, value, ...more })
@@ -39,8 +40,8 @@ export async function loadScreen(slug: string): Promise<Screen | null> {
     case 'enquiries': {
       const [enquiries, messages] = await Promise.all([adminApi<any[]>('/enquiries'), adminApi<any[]>('/contact-messages')])
       return { rows: [
-        ...enquiries.map((e) => ({ id: e.id, title: `${e.puppy} · ${e.name} · ${e.status}`, info: `${e.email} · ${e.phone}\n${e.message}`, fields: [select('status', 'Status', list(['new', 'in_progress', 'closed']), e.status), field('notes', 'Notes', e.notes)] })),
-        ...messages.map((m) => ({ id: `message-${m.id}`, title: `Message: ${m.subject} · ${m.name}`, info: `${m.email}\n${m.message}` })),
+        ...enquiries.map((e) => ({ id: e.id, title: `${e.puppy} · ${e.name} · ${e.status} · ${when(e.created_at)}`, info: `Received: ${when(e.created_at)}\nPhone: ${e.phone}\nEmail: ${e.email}\nMessage: ${e.message}`, fields: [select('status', 'Status', list(['new', 'in_progress', 'closed']), e.status), field('notes', 'Notes', e.notes)] })),
+        ...messages.map((m) => ({ id: `message-${m.id}`, title: `Message: ${m.subject} · ${m.name}`, info: `Received: ${when(m.created_at)}\nEmail: ${m.email}\nMessage: ${m.message}` })),
       ] }
     }
     case 'customers':

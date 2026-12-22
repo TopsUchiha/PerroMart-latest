@@ -1,3 +1,4 @@
+import { HomeReviews } from '@/components/home/home-reviews'
 import { loadCatalog } from '@/services/live-catalog'
 import {
   BreedsShowcase,
@@ -11,7 +12,7 @@ import {
   ShopCategories,
 } from '@/components/home/home-sections'
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ review?: string }> }) {
   await loadCatalog()
   return (
     <>
@@ -22,6 +23,7 @@ export default async function HomePage() {
       <ShopCategories />
       <FeaturedProducts />
       <Promises />
+      <HomeReviews status={(await searchParams).review} />
       <JournalPreview />
       <NewsletterBand />
     </>
