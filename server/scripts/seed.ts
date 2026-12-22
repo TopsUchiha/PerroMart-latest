@@ -1,4 +1,5 @@
 /** Loads the website's current catalogue. Safe to run again: existing rows are never overwritten. */
+import { readdir, stat } from 'node:fs/promises'
 import { breeds } from '../../data/breeds.ts'
 import { categories } from '../../data/categories.ts'
 import { products } from '../../data/products.ts'
@@ -13,6 +14,9 @@ await transaction(async (db) => {
     const columns = Object.keys(row)
     return db.query(`INSERT INTO ${table} (${columns.join(',')}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(',')}) ON CONFLICT DO NOTHING`, Object.values(row))
   }
+  const folder = new URL('../../public/images/', import.meta.url)
+  for (const file of await readdir(folder))
+    await insert('media', { url: `/images/${file}`, folder: 'website', alt: '', bytes: (await stat(new URL(file, folder))).size, mime_type: file.endsWith('.png') ? 'image/png' : 'image/jpeg' })
   for (const b of breeds)
     await insert('breeds', { id: b.id, slug: b.slug, name: b.name, tagline: b.tagline, summary: b.summary, description: json(b.description), image: b.image, gallery: json(b.gallery), characteristics: json(b.characteristics), size: json(b.size), coat: b.coat, grooming: json(b.grooming), featured: b.featured, sort_order: b.sortOrder })
   for (const p of puppies)

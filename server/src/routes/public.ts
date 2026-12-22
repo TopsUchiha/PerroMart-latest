@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { z } from 'zod'
 import { query, transaction } from '../db.ts'
+import { notifyStore } from '../email.ts'
 import { HttpError, parse } from '../http.ts'
 
 // These mirror the checks the website already makes; the server never relies on them having run.
@@ -23,6 +24,7 @@ publicRoutes.post('/contact-messages', async (req, res) => {
     const { rows } = await db.query('INSERT INTO contact_messages (name,email,subject,message) VALUES ($1,$2,$3,$4) RETURNING id', [d.name, d.email, d.subject, d.message])
     await db.query("INSERT INTO notifications (type,title,record) VALUES ('contact','New contact message',$1)", [rows[0].id])
   })
+  await notifyStore(`Website message: ${d.subject}`, `From ${d.name} <${d.email}>\n\n${d.message}`)
   res.status(201).json({ received: true })
 })
 
@@ -35,5 +37,6 @@ publicRoutes.post('/puppy-enquiries', async (req, res) => {
     const { rows } = await db.query('INSERT INTO enquiries (puppy_id,name,email,phone,message) VALUES ($1,$2,$3,$4,$5) RETURNING id', [d.puppyId, d.name, d.email, d.phone, d.message])
     await db.query("INSERT INTO notifications (type,title,record) VALUES ('enquiry','New puppy enquiry',$1)", [rows[0].id])
   })
+  await notifyStore('New puppy enquiry', `From ${d.name} <${d.email}>, ${d.phone}\n\n${d.message}`)
   res.status(201).json({ received: true })
 })

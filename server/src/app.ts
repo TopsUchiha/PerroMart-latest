@@ -5,6 +5,10 @@ import { query } from './db.ts'
 import { HttpError, requireService } from './http.ts'
 import { adminRoutes } from './routes/admin.ts'
 import { authRoutes } from './routes/auth.ts'
+import { catalogRoutes, storefrontRoutes } from './routes/catalog.ts'
+import { manageRoutes } from './routes/manage.ts'
+import { mediaFiles, mediaRoutes } from './routes/media.ts'
+import { checkoutRoutes, orderRoutes } from './routes/orders.ts'
 import { publicRoutes } from './routes/public.ts'
 
 export const app = express()
@@ -17,17 +21,23 @@ app.get('/health', async (_req, res) => {
   res.json({ ok: true })
 })
 
+app.use(mediaFiles)
 app.use(requireService)
-app.use(express.json({ limit: '50kb' }))
+app.use(express.json({ limit: '200kb' }))
 app.use('/admin/auth', authRoutes)
-app.use('/admin', adminRoutes)
-app.use(publicRoutes)
+// Each route below checks the staff session and permission itself.
+app.use('/admin', catalogRoutes, mediaRoutes, orderRoutes, manageRoutes, adminRoutes)
+app.use(publicRoutes, storefrontRoutes, checkoutRoutes)
 
 app.use((_req, _res) => {
   throw new HttpError(404, 'Not found')
 })
 
 app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  // Database rule violations become clear messages.
+  const conflicts: Record<string, [number, string]> = { '23505': [409, 'That web address, SKU or name is already in use'], '23503': [409, 'This refers to something missing, or other records still depend on it'], '23514': [422, 'That value is not allowed'] }
+  const conflict = conflicts[(error as { code?: string })?.code ?? '']
+  if (conflict) error = new HttpError(...conflict)
   const status = error instanceof HttpError ? error.status : ((error as { status?: number })?.status ?? 500)
   // Details of unexpected failures stay in the server log.
   if (status >= 500) console.error(error)

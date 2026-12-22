@@ -20,23 +20,30 @@ Make the shared secret with:
 - Environment: `DATABASE_URL`, `BACKEND_SERVICE_TOKEN`
 - Then in Vercel set `BACKEND_API_URL` (the Render address) and the same `BACKEND_SERVICE_TOKEN`, and redeploy.
 
-## What it does today
+## What it does
+
+Staff requests send the sign-in token in `X-Admin-Session`; every route checks the role on the server.
 
 | Area | Endpoints |
 | --- | --- |
-| Website forms | `POST /newsletter/subscriptions`, `/contact-messages`, `/puppy-enquiries` |
-| Staff sign-in | `POST /admin/auth/login`, `/logout`, `/change-password`, `GET /admin/auth/me` |
-| Staff accounts | `GET`, `POST /admin/staff`, `PATCH /admin/staff/:id` |
-| Enquiries | `GET /admin/enquiries`, `PATCH /admin/enquiries/:id` |
-| Activity log | `GET /admin/activity` |
+| Website | `POST /newsletter/subscriptions`, `/contact-messages`, `/puppy-enquiries`, `/orders`, `GET /catalog`, `GET /files/:id` |
+| Sign-in | `/admin/auth/login`, `logout`, `me`, `change-password`, `password-reset`, `password-reset/confirm` |
+| Staff and log | `/admin/staff`, `/admin/activity` |
+| Catalogue | `/admin/breeds`, `puppies`, `categories`, `products` (list, create, `PATCH`, `DELETE`) |
+| Stock | `/admin/inventory`, `products/:id/variants`, `variants/:id`, `variants/:id/stock` |
+| Pictures | `/admin/media` (upload, edit, usage, replace everywhere, delete) |
+| Sales | `/admin/orders`, `customers`, `subscribers` |
+| Messages | `/admin/enquiries`, `contact-messages`, `reviews`, `notifications` |
+| Website content | `/admin/content/:key` (save draft, publish), including social links |
+| Reports | `/admin/reports/summary` |
 
-Staff requests send the sign-in token in the `X-Admin-Session` header.
+Prices are whole cents. Uploads are PNG, JPEG or WebP up to 4 MB, stored in the database.
 
-## Not built yet
+## Not included
 
-Catalogue, inventory, media uploads, orders and payments, customers, reviews,
-content, reports, settings, customer accounts, and emailed password resets.
-The website's admin sign-in screen is not connected to this server yet.
+- Taking payment (needs a Stripe or PayPal account). Orders are saved as "awaiting" payment.
+- Shopper accounts (the website has no sign-in pages for them).
+- The website does not read its catalogue from this server yet, and the admin screens are not connected to it.
 
 ## Test
 

@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { config } from '../config.ts'
+import { emailReady, sendEmail } from '../email.ts'
 import { query, transaction } from '../db.ts'
 import { audit, HttpError, parse, requireAdmin, sha256, type AdminIdentity } from '../http.ts'
 import { hashPassword, verifyPassword } from '../passwords.ts'
@@ -64,6 +65,34 @@ authRoutes.post('/change-password', requireAdmin, async (req, res) => {
     await db.query('UPDATE admins SET password_hash = $2 WHERE id = $1', [admin.id, hash])
     await db.query('DELETE FROM admin_sessions WHERE admin_id = $1 AND token_hash <> $2', [admin.id, admin.tokenHash])
     await audit(admin, 'password.changed', admin.id, {}, db)
+  })
+  res.json({ ok: true })
+})
+
+const resetLimit = rateLimit({ windowMs: 15 * 60_000, limit: 20, standardHeaders: true, legacyHeaders: false })
+
+authRoutes.post('/password-reset', resetLimit, async (req, res) => {
+  const { email } = parse(z.object({ email: z.string().trim().toLowerCase().max(254) }), req.body)
+  if (!emailReady() || !process.env.ADMIN_RESET_URL) throw new HttpError(503, 'Password reset emails are not set up yet')
+  const [admin] = await query("SELECT id, email FROM admins WHERE lower(email) = $1 AND status = 'active'", [email])
+  res.json({ ok: true }) // The same answer whether or not the account exists.
+  if (!admin) return
+  const token = randomBytes(32).toString('base64url')
+  await query('DELETE FROM password_resets WHERE admin_id = $1', [admin.id])
+  await query("INSERT INTO password_resets VALUES ($1,$2, now() + interval '30 minutes')", [sha256(token), admin.id])
+  await sendEmail(admin.email, 'Reset your PerroMart password', `This link works once, for 30 minutes:\n${process.env.ADMIN_RESET_URL}?token=${token}`)
+})
+
+authRoutes.post('/password-reset/confirm', resetLimit, async (req, res) => {
+  const d = parse(z.object({ token: z.string().min(1).max(200), password: newPassword }), req.body)
+  const hash = await hashPassword(d.password)
+  await transaction(async (db) => {
+    const { rows } = await db.query('DELETE FROM password_resets WHERE token_hash = $1 AND expires_at > now() RETURNING admin_id', [sha256(d.token)])
+    if (!rows[0]) throw new HttpError(400, 'This reset link is invalid or has expired')
+    const id = rows[0].admin_id
+    await db.query('UPDATE admins SET password_hash = $2, failed_logins = 0, locked_until = NULL WHERE id = $1', [id, hash])
+    await db.query('DELETE FROM admin_sessions WHERE admin_id = $1', [id])
+    await audit(null, 'password.reset', id, {}, db)
   })
   res.json({ ok: true })
 })
