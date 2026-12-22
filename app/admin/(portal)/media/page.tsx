@@ -2,7 +2,8 @@ import { input, Notice } from '@/components/admin/fields'
 import { AdminPageHeader } from '@/components/admin/page-header'
 import { RemoveButton } from '@/components/admin/remove-button'
 import { requireAdmin } from '@/lib/admin/session'
-import { adminApi, uploadPicture } from '@/services/admin/catalog'
+import { adminApi } from '@/services/admin/api'
+import { uploadPicture } from '@/services/admin/catalog'
 import { imageUrl } from '@/services/live-catalog'
 
 function Upload({ label, replaceId }: { label: string; replaceId?: string }) {

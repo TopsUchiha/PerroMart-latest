@@ -1,7 +1,7 @@
 import { removeItem } from '@/services/admin/catalog'
 
 /** Two taps, so nothing is removed by accident. */
-export function RemoveButton({ kind, id }: { kind: 'puppies' | 'products' | 'media'; id: string }) {
+export function RemoveButton({ kind, id }: { kind: 'puppies' | 'products' | 'media' | 'breeds' | 'categories'; id: string }) {
   return (
     <details>
       <summary className="cursor-pointer text-sm text-destructive">Delete</summary>

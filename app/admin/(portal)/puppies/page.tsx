@@ -3,7 +3,8 @@ import { RemoveButton } from '@/components/admin/remove-button'
 import { AdminPageHeader } from '@/components/admin/page-header'
 import { requireAdmin } from '@/lib/admin/session'
 import { imageUrl } from '@/services/live-catalog'
-import { adminApi, savePuppy } from '@/services/admin/catalog'
+import { adminApi } from '@/services/admin/api'
+import { savePuppy } from '@/services/admin/catalog'
 
 export default async function PuppiesAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   await requireAdmin('puppies:manage')
