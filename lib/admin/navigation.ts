@@ -31,6 +31,6 @@ export const adminSections: AdminSection[] = [
   { slug: 'account', label: 'Account settings', group: null, stage: 6, description: 'Your profile, session and notification preferences.' },
 ]
 
-export const sectionHref = (slug: string) => (slug ? `/admin/${slug}` : '/admin')
+export const sectionHref = (base: string, slug: string) => (slug ? `${base}/${slug}` : base)
 
 export const sectionsFor = (permissions: Permission[]) => adminSections.filter((s) => !s.permission || permissions.includes(s.permission))

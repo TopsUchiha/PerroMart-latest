@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { adminHref } from '@/lib/admin/config'
 import Link from 'next/link'
 import { ResetPasswordForm } from '@/components/admin/auth-forms'
 
@@ -10,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     <>
       <h1 className="text-lg font-semibold">Reset password</h1>
       <ResetPasswordForm token={typeof token === 'string' ? token : ''} />
-      <Link href="/admin/login" className="text-center text-sm underline underline-offset-4">Back to sign in</Link>
+      <Link href={adminHref('/login')} className="text-center text-sm underline underline-offset-4">Back to sign in</Link>
     </>
   )
 }

@@ -2,7 +2,7 @@ import 'server-only'
 import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { roles } from '@/data/admin-demo'
-import { isAdminDemoEnabled } from '@/lib/admin/config'
+import { adminHref, isAdminDemoEnabled } from '@/lib/admin/config'
 import type { Permission, Role } from '@/types'
 
 /**
@@ -19,14 +19,14 @@ export async function startDemoSession(roleName: string) {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
-    path: '/admin',
+    path: '/',
     maxAge: 24 * 60 * 60,
   })
   return true
 }
 
 export async function endSession() {
-  ;(await cookies()).delete({ name: COOKIE, path: '/admin' })
+  ;(await cookies()).delete({ name: COOKIE, path: '/' })
 }
 
 /** Call at the top of every admin page. Redirects when signed out, expired or not permitted. */
@@ -34,8 +34,8 @@ export async function requireAdmin(permission?: Permission): Promise<Role> {
   if (!isAdminDemoEnabled()) notFound()
   const [name, expires] = ((await cookies()).get(COOKIE)?.value ?? '').split('.')
   const role = roles.find((r) => r.name === name)
-  if (!role) redirect('/admin/login')
-  if (!(Number(expires) > Date.now())) redirect('/admin/session-expired')
-  if (permission && !role.permissions.includes(permission)) redirect('/admin/unauthorized')
+  if (!role) redirect(adminHref('/login'))
+  if (!(Number(expires) > Date.now())) redirect(adminHref('/session-expired'))
+  if (permission && !role.permissions.includes(permission)) redirect(adminHref('/unauthorized'))
   return role
 }

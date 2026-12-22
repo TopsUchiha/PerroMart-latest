@@ -26,7 +26,7 @@ const icons: Record<string, LucideIcon> = {
 const COLLAPSE_KEY = 'perromart.admin.sidebar'
 const iconButton = 'inline-flex size-10 shrink-0 items-center justify-center rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-function Nav({ permissions, collapsed, onNavigate }: { permissions: Permission[]; collapsed?: boolean; onNavigate?: () => void }) {
+function Nav({ base, permissions, collapsed, onNavigate }: { base: string; permissions: Permission[]; collapsed?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname()
   const visible = sectionsFor(permissions).filter((s) => s.group)
   return (
@@ -38,8 +38,8 @@ function Nav({ permissions, collapsed, onNavigate }: { permissions: Permission[]
           <div key={group} className="flex flex-col gap-0.5">
             <p className={cn('px-3 pb-1 text-[0.68rem] font-medium uppercase tracking-wider text-muted-foreground', (collapsed || group === 'Store') && 'sr-only')}>{group}</p>
             {items.map((s) => {
-              const href = sectionHref(s.slug)
-              const active = s.slug ? pathname.startsWith(href) : pathname === href
+              const href = sectionHref(base, s.slug)
+              const active = s.slug === (pathname.split('/')[2] ?? '')
               const Icon = icons[s.slug] ?? LayoutDashboard
               return (
                 <Link
@@ -62,9 +62,9 @@ function Nav({ permissions, collapsed, onNavigate }: { permissions: Permission[]
   )
 }
 
-function Brand({ collapsed }: { collapsed?: boolean }) {
+function Brand({ base, collapsed }: { base: string; collapsed?: boolean }) {
   return (
-    <Link href="/admin" className={cn('flex h-14 shrink-0 items-center gap-2 border-b border-border px-4', collapsed && 'justify-center px-0')}>
+    <Link href={base} className={cn('flex h-14 shrink-0 items-center gap-2 border-b border-border px-4', collapsed && 'justify-center px-0')}>
       <Image src="/images/logo-mark.png" alt="" width={351} height={351} className="size-8" />
       <span className={cn('text-sm font-semibold', collapsed && 'sr-only')}>PerroMart Admin</span>
     </Link>
@@ -88,7 +88,7 @@ function TopMenu({ label, icon: Icon, children }: { label: string; icon: LucideI
   )
 }
 
-export function AdminShell({ roleLabel, permissions, searchIndex, children }: { roleLabel: string; permissions: Permission[]; searchIndex: SearchEntry[]; children: React.ReactNode }) {
+export function AdminShell({ base, roleLabel, permissions, searchIndex, children }: { base: string; roleLabel: string; permissions: Permission[]; searchIndex: SearchEntry[]; children: React.ReactNode }) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
   const [drawer, setDrawer] = useState(false)
@@ -111,8 +111,8 @@ export function AdminShell({ roleLabel, permissions, searchIndex, children }: { 
     <div className="flex min-h-dvh bg-background">
       <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
       <aside className={cn('sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-card lg:flex', collapsed ? 'w-16' : 'w-60')}>
-        <Brand collapsed={collapsed} />
-        <Nav permissions={permissions} collapsed={collapsed} />
+        <Brand base={base} collapsed={collapsed} />
+        <Nav base={base} permissions={permissions} collapsed={collapsed} />
         <button type="button" onClick={toggle} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className="flex h-11 shrink-0 items-center justify-center gap-2 border-t border-border text-sm text-muted-foreground hover:bg-accent">
           {collapsed ? <PanelLeftOpen className="size-4" aria-hidden /> : <><PanelLeftClose className="size-4" aria-hidden /> Collapse</>}
         </button>
@@ -126,13 +126,13 @@ export function AdminShell({ roleLabel, permissions, searchIndex, children }: { 
             </SheetTrigger>
             <SheetContent side="left" className="gap-0 bg-card p-0 data-[side=left]:w-72 data-[side=left]:max-w-[85vw]">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <Brand />
-              <Nav permissions={permissions} onNavigate={() => setDrawer(false)} />
+              <Brand base={base} />
+              <Nav base={base} permissions={permissions} onNavigate={() => setDrawer(false)} />
             </SheetContent>
           </Sheet>
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="flex items-center gap-2 text-sm">
-              <li className="hidden text-muted-foreground sm:block"><Link href="/admin">Admin</Link></li>
+              <li className="hidden text-muted-foreground sm:block"><Link href={base}>Admin</Link></li>
               <li aria-hidden className="hidden text-muted-foreground sm:block">/</li>
               <li aria-current="page" className="truncate font-medium">{current?.label ?? 'Admin'}</li>
             </ol>
@@ -141,18 +141,18 @@ export function AdminShell({ roleLabel, permissions, searchIndex, children }: { 
           {quick.length > 0 && (
             <TopMenu label="Quick actions" icon={Plus}>
               {quick.map((s) => (
-                <Dropdown.LinkItem key={s.slug} closeOnClick className={menuItem} render={<Link href={sectionHref(s.slug)} />}>
+                <Dropdown.LinkItem key={s.slug} closeOnClick className={menuItem} render={<Link href={sectionHref(base, s.slug)} />}>
                   Manage {s.label.toLowerCase()}
                 </Dropdown.LinkItem>
               ))}
             </TopMenu>
           )}
-          <Link href="/admin/notifications" aria-label="Notifications" className={iconButton}>
+          <Link href={`${base}/notifications`} aria-label="Notifications" className={iconButton}>
             <Bell className="size-4" aria-hidden />
           </Link>
           <TopMenu label="Account menu" icon={UserRound}>
             <p className="px-3 py-2 text-xs text-muted-foreground">Demo session<br /><span className="text-sm font-medium text-foreground">{roleLabel}</span></p>
-            <Dropdown.LinkItem closeOnClick className={menuItem} render={<Link href="/admin/account" />}>Account settings</Dropdown.LinkItem>
+            <Dropdown.LinkItem closeOnClick className={menuItem} render={<Link href={`${base}/account`} />}>Account settings</Dropdown.LinkItem>
             <Dropdown.LinkItem closeOnClick className={menuItem} render={<Link href="/" />}>View storefront</Dropdown.LinkItem>
             <Dropdown.Item className={menuItem} onClick={() => startTransition(() => signOut())}>Log out</Dropdown.Item>
           </TopMenu>

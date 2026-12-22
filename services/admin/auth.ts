@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation'
 import type { z } from 'zod'
+import { adminHref } from '@/lib/admin/config'
 import { endSession, startDemoSession } from '@/lib/admin/session'
 import { forgotPasswordSchema, loginSchema, resetPasswordSchema, toFieldErrors } from '@/schemas'
 import type { ActionResult } from '@/services/actions'
@@ -29,10 +30,10 @@ export async function adminResetPassword(input: unknown) {
 
 export async function enterDemo(formData: FormData) {
   const ok = await startDemoSession(String(formData.get('role') ?? ''))
-  redirect(ok ? '/admin' : '/admin/login')
+  redirect(ok ? adminHref() : adminHref('/login'))
 }
 
 export async function signOut() {
   await endSession()
-  redirect('/admin/login')
+  redirect(adminHref('/login'))
 }
