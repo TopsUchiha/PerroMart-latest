@@ -33,6 +33,7 @@ export async function apiRequest<T>(path: string, init: { method: 'GET' | 'POST'
       signal: AbortSignal.timeout(config.timeoutMs),
       cache: 'no-store',
     })
+    if (res.status === 404) return { ok: false, error: BACKEND_UNAVAILABLE } // not built yet, e.g. checkout
     if (!res.ok) return { ok: false, error: 'Something went wrong. Please try again shortly.' }
     return { ok: true, data: (await res.json()) as T }
   } catch {

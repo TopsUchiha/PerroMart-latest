@@ -33,7 +33,7 @@ async function validateAndSend<S extends z.ZodType>(schema: S, input: unknown, p
 }
 
 export async function subscribeNewsletter(input: unknown) {
-  return validateAndSend(newsletterSchema, input, '/newsletter/subscriptions', 'Thank you — please check your inbox to confirm your subscription.')
+  return validateAndSend(newsletterSchema, input, '/newsletter/subscriptions', 'Thank you for subscribing.')
 }
 
 export async function submitPuppyEnquiry(input: unknown) {
