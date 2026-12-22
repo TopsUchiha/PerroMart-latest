@@ -151,13 +151,13 @@ export function AdminShell({ base, roleLabel, permissions, searchIndex, children
             <Bell className="size-4" aria-hidden />
           </Link>
           <TopMenu label="Account menu" icon={UserRound}>
-            <p className="px-3 py-2 text-xs text-muted-foreground">Demo session<br /><span className="text-sm font-medium text-foreground">{roleLabel}</span></p>
+            <p className="px-3 py-2 text-xs text-muted-foreground">Signed in<br /><span className="text-sm font-medium text-foreground">{roleLabel}</span></p>
             <Dropdown.LinkItem closeOnClick className={menuItem} render={<Link href={`${base}/account`} />}>Account settings</Dropdown.LinkItem>
             <Dropdown.LinkItem closeOnClick className={menuItem} render={<Link href="/" />}>View storefront</Dropdown.LinkItem>
             <Dropdown.Item className={menuItem} onClick={() => startTransition(() => signOut())}>Log out</Dropdown.Item>
           </TopMenu>
         </header>
-        <p className="border-b border-border bg-muted px-4 py-1.5 text-center text-xs text-muted-foreground">Demo mode: sample data only. Nothing is saved.</p>
+        <p className="border-b border-border bg-muted px-4 py-1.5 text-center text-xs text-muted-foreground">The figures and records here are still sample data.</p>
         <main id="admin-main" className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">{children}</main>
       </div>
     </div>

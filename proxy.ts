@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { adminSlug, isAdminDemoEnabled } from '@/lib/admin/config'
+import { adminSlug } from '@/lib/admin/config'
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -11,7 +11,6 @@ export function proxy(request: NextRequest) {
 
   const slug = adminSlug()
   if (!slug || (pathname !== `/${slug}` && !pathname.startsWith(`/${slug}/`))) return NextResponse.next()
-  if (!isAdminDemoEnabled()) return notAvailable()
 
   const url = request.nextUrl.clone()
   url.pathname = `/admin${pathname.slice(slug.length + 1)}`

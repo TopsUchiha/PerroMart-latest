@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { isAdminDemoEnabled } from '@/lib/admin/config'
+import { adminSlug } from '@/lib/admin/config'
 
 export const metadata: Metadata = {
   title: { default: 'Admin', template: '%s | PerroMart Admin' },
@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic'
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
-  if (!isAdminDemoEnabled()) notFound()
+  if (!adminSlug()) notFound()
   return children
 }
