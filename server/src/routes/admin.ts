@@ -1,10 +1,10 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { query, transaction } from '../db.ts'
-import { audit, can, HttpError, parse, requireAdmin, type AdminIdentity } from '../http.ts'
-import { hashPassword } from '../passwords.ts'
-import { roleNames } from '../permissions.ts'
-import { newPassword } from './auth.ts'
+import { query, transaction } from '../db.js'
+import { audit, can, HttpError, parse, requireAdmin, type AdminIdentity } from '../http.js'
+import { hashPassword } from '../passwords.js'
+import { roleNames } from '../permissions.js'
+import { newPassword } from './auth.js'
 
 const page = z.object({ page: z.coerce.number().int().min(1).default(1) })
 const PAGE = 50

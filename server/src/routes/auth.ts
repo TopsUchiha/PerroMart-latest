@@ -1,13 +1,13 @@
 import { randomBytes } from 'node:crypto'
 import { Router } from 'express'
 import { z } from 'zod'
-import { config } from '../config.ts'
-import { emailReady, sendEmail } from '../email.ts'
-import { query, transaction } from '../db.ts'
-import { loginLimit, resetLimit } from '../limits.ts'
-import { audit, HttpError, parse, requireAdmin, sha256, type AdminIdentity } from '../http.ts'
-import { hashPassword, verifyPassword } from '../passwords.ts'
-import { rolePermissions, type RoleName } from '../permissions.ts'
+import { config } from '../config.js'
+import { emailReady, sendEmail } from '../email.js'
+import { query, transaction } from '../db.js'
+import { loginLimit, resetLimit } from '../limits.js'
+import { audit, HttpError, parse, requireAdmin, sha256, type AdminIdentity } from '../http.js'
+import { hashPassword, verifyPassword } from '../passwords.js'
+import { rolePermissions, type RoleName } from '../permissions.js'
 
 export const newPassword = z.string().min(12, 'Use at least 12 characters').max(128).regex(/[A-Za-z]/, 'Include a letter').regex(/\d/, 'Include a number')
 

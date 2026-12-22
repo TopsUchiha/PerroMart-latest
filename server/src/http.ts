@@ -2,9 +2,9 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import type { NextFunction, Request, Response } from 'express'
 import type pg from 'pg'
 import { z } from 'zod'
-import { config } from './config.ts'
-import { pool, query } from './db.ts'
-import { rolePermissions, type Permission, type RoleName } from './permissions.ts'
+import { config } from './config.js'
+import { pool, query } from './db.js'
+import { rolePermissions, type Permission, type RoleName } from './permissions.js'
 
 export class HttpError extends Error {
   constructor(readonly status: number, message: string) {

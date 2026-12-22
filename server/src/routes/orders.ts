@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { query, transaction } from '../db.ts'
-import { notifyStore, sendEmail } from '../email.ts'
-import { audit, can, HttpError, parse, requireAdmin } from '../http.ts'
+import { query, transaction } from '../db.js'
+import { notifyStore, sendEmail } from '../email.js'
+import { audit, can, HttpError, parse, requireAdmin } from '../http.js'
 
 // Mirrors the website's delivery prices (data/site.ts). Change both together.
 const delivery = { standard: 495, express: 895, collect: 0 }

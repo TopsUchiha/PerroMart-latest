@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { query, transaction } from '../db.ts'
-import { notifyStore } from '../email.ts'
-import { HttpError, parse } from '../http.ts'
+import { query, transaction } from '../db.js'
+import { notifyStore } from '../email.js'
+import { HttpError, parse } from '../http.js'
 
 // These mirror the checks the website already makes; the server never relies on them having run.
 const name = z.string().trim().min(2).max(80)

@@ -1,9 +1,9 @@
 /** Customers, reviews, website content and settings, reports, notifications. */
 import { Router } from 'express'
 import { z } from 'zod'
-import { pool, query, transaction } from '../db.ts'
-import { audit, can, HttpError, parse, requireAdmin } from '../http.ts'
-import { insert, update } from './catalog.ts'
+import { pool, query, transaction } from '../db.js'
+import { audit, can, HttpError, parse, requireAdmin } from '../http.js'
+import { insert, update } from './catalog.js'
 
 export const manageRoutes = Router()
 const page = (input: unknown) => (parse(z.coerce.number().int().min(1).default(1), input) - 1) * 50

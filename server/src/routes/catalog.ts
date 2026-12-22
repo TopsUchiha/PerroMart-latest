@@ -1,9 +1,9 @@
 import { Router } from 'express'
 import type pg from 'pg'
 import { z } from 'zod'
-import { pool, query, transaction } from '../db.ts'
-import { audit, can, HttpError, parse, requireAdmin, type AdminIdentity } from '../http.ts'
-import type { Permission } from '../permissions.ts'
+import { pool, query, transaction } from '../db.js'
+import { audit, can, HttpError, parse, requireAdmin, type AdminIdentity } from '../http.js'
+import type { Permission } from '../permissions.js'
 
 const text = (max = 200) => z.string().trim().max(max)
 const slug = z.string().trim().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and hyphens')

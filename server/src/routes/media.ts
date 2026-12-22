@@ -1,9 +1,9 @@
 import express, { Router } from 'express'
 import type pg from 'pg'
 import { z } from 'zod'
-import { pool, query, transaction } from '../db.ts'
-import { ipLimit } from '../limits.ts'
-import { audit, can, HttpError, parse, requireAdmin } from '../http.ts'
+import { pool, query, transaction } from '../db.js'
+import { ipLimit } from '../limits.js'
+import { audit, can, HttpError, parse, requireAdmin } from '../http.js'
 
 const guard = [requireAdmin, can('media:manage')]
 const MAX_BYTES = 4 * 1024 * 1024
