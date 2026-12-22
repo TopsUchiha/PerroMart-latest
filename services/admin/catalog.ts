@@ -60,3 +60,20 @@ export async function saveProduct(f: FormData) {
     if (change) await adminApi(`/variants/${variant}/stock`, 'POST', { change, reason: 'Admin edit' })
   })
 }
+
+export async function removeItem(f: FormData) {
+  const kind = text(f, 'kind') as 'puppies' | 'products' | 'media'
+  if (!['puppies', 'products', 'media'].includes(kind)) return
+  await finish(`/${kind}`, () => adminApi(`/${kind}/${encodeURIComponent(text(f, 'id'))}`, 'DELETE'))
+}
+
+export async function uploadPicture(f: FormData) {
+  await finish('/media', async () => {
+    const uploaded = await photo(f)
+    if (!uploaded) throw new Error('Choose a picture')
+    const oldId = text(f, 'replaceId')
+    if (!oldId) return
+    const added = (await adminApi<any[]>('/media')).find((m) => m.url === uploaded[0])
+    await adminApi(`/media/${encodeURIComponent(oldId)}/replace`, 'POST', { withId: added.id })
+  })
+}

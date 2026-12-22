@@ -1,6 +1,8 @@
 import { Editor, Field, input, Notice } from '@/components/admin/fields'
+import { RemoveButton } from '@/components/admin/remove-button'
 import { AdminPageHeader } from '@/components/admin/page-header'
 import { requireAdmin } from '@/lib/admin/session'
+import { imageUrl } from '@/services/live-catalog'
 import { adminApi, saveProduct } from '@/services/admin/catalog'
 
 export default async function ProductsAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
@@ -16,7 +18,7 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
       <Field label={v.label ? `Price (USD), ${v.label}` : 'Price (USD)'}><input type="number" name="price" required min="0.01" step="0.01" defaultValue={v.price_cents ? v.price_cents / 100 : ''} className={input} /></Field>
       <Field label="Stock"><input type="number" name="stock" required min="0" defaultValue={v.stock ?? 0} className={input} /></Field>
       <Field label="Short summary"><input name="summary" maxLength={240} defaultValue={p.summary} className={input} /></Field>
-      <Field label="Status"><select name="status" defaultValue={p.status ?? 'published'} className={input}><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select></Field>
+      <Field label="Status"><select name="status" defaultValue={p.status ?? 'published'} className={input}><option value="published">Published</option><option value="draft">Draft</option></select></Field>
     </>
   )
   return (
@@ -25,7 +27,13 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
       <div className="flex flex-col gap-3">
         <Notice {...note} />
         <Editor title="+ Add a product" action={saveProduct}>{fields()}</Editor>
-        {products.map((p) => <Editor key={p.id} title={`${p.name} · ${p.status}`} action={saveProduct}>{fields(p, variants.find((v) => v.product_id === p.id))}</Editor>)}
+        {products.filter((p) => p.status !== 'archived').map((p) => (
+          <div key={p.id} className="flex items-start gap-3">
+            <img src={imageUrl(p.images[0] ?? '')} alt="" className="size-14 shrink-0 rounded-md object-cover" />
+            <div className="min-w-0 flex-1"><Editor title={`${p.name} · ${p.status}`} action={saveProduct}>{fields(p, variants.find((v) => v.product_id === p.id))}</Editor></div>
+            <RemoveButton kind="products" id={p.id} />
+          </div>
+        ))}
       </div>
     </>
   )

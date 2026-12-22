@@ -1,6 +1,8 @@
 import { Editor, Field, input, Notice } from '@/components/admin/fields'
+import { RemoveButton } from '@/components/admin/remove-button'
 import { AdminPageHeader } from '@/components/admin/page-header'
 import { requireAdmin } from '@/lib/admin/session'
+import { imageUrl } from '@/services/live-catalog'
 import { adminApi, savePuppy } from '@/services/admin/catalog'
 
 export default async function PuppiesAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
@@ -27,7 +29,13 @@ export default async function PuppiesAdmin({ searchParams }: { searchParams: Pro
       <div className="flex flex-col gap-3">
         <Notice {...note} />
         <Editor title="+ Add a puppy" action={savePuppy}>{fields()}</Editor>
-        {puppies.map((p) => <Editor key={p.id} title={`${p.name} · ${p.status}${p.published ? '' : ' · hidden'}`} action={savePuppy}>{fields(p)}</Editor>)}
+        {puppies.filter((p) => !p.archived_at).map((p) => (
+          <div key={p.id} className="flex items-start gap-3">
+            <img src={imageUrl(p.images[0] ?? '')} alt="" className="size-14 shrink-0 rounded-md object-cover" />
+            <div className="min-w-0 flex-1"><Editor title={`${p.name} · ${p.status}${p.published ? '' : ' · hidden'}`} action={savePuppy}>{fields(p)}</Editor></div>
+            <RemoveButton kind="puppies" id={p.id} />
+          </div>
+        ))}
       </div>
     </>
   )

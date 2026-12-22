@@ -157,7 +157,6 @@ export function AdminShell({ base, roleLabel, permissions, searchIndex, children
             <Dropdown.Item className={menuItem} onClick={() => startTransition(() => signOut())}>Log out</Dropdown.Item>
           </TopMenu>
         </header>
-        <p className="border-b border-border bg-muted px-4 py-1.5 text-center text-xs text-muted-foreground">The figures and records here are still sample data.</p>
         <main id="admin-main" className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">{children}</main>
       </div>
     </div>
