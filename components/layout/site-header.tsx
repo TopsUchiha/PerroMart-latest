@@ -14,7 +14,7 @@ import { AnnouncementBar } from './announcement-bar'
 function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-1.5" aria-label={`${siteConfig.name} home`}>
-      <Image src="/images/logo-mark.png" alt="" width={351} height={351} priority className="h-9 w-auto sm:h-11 md:h-13" />
+      <Image src="/images/logo-mark.png" alt="" width={351} height={351} sizes="64px" priority className="h-9 w-auto sm:h-11 md:h-13" />
       <Image src="/images/logo-wordmark.png" alt="" width={492} height={127} priority className="h-6 w-auto sm:h-8 md:h-10" />
     </Link>
   )
