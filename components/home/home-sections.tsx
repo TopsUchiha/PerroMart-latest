@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
-        <Image src="/images/hero.png" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center]" />
+        <Image src="/images/hero.png" alt="" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-[70%_center]" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10 md:via-background/70" />
       </div>
       <Container className="flex min-h-[78vh] flex-col justify-center gap-8 py-20 md:min-h-[86vh]">

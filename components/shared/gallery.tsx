@@ -11,7 +11,7 @@ export function Gallery({ images, alt, children }: { images: string[]; alt: stri
   return (
     <div className="flex flex-col gap-3">
       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted">
-        <Image src={list[active]} alt={`${alt}, image ${active + 1} of ${list.length}`} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <Image src={list[active]} alt={`${alt}, image ${active + 1} of ${list.length}`} fill priority fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         {children}
       </div>
       {list.length > 1 && (
